@@ -39,6 +39,9 @@
 [ext_resource type="PackedScene" uid="uid://dil1hc4c7li3o" path="res://assets/prefab/Foliage/Grass/SM_Grass_C.glb" id="39_l17ed"]
 [ext_resource type="ArrayMesh" uid="uid://bnrjpufo4307a" path="res://assets/environment/Backgroundbuildings/SM_TrashHouse_B_Plane_016.res" id="40_3iidx"]
 [ext_resource type="ArrayMesh" uid="uid://b76guvgxoucuk" path="res://assets/environment/Backgroundbuildings/SM_TrashHouse_C_SM_TrashHouse_C.res" id="41_isnu2"]
+[ext_resource type="ArrayMesh" uid="uid://dahc70rdfvbke" path="res://assets/props/TrashPiles/SM_TrashPile_A.res" id="42_pk5mu"]
+[ext_resource type="ArrayMesh" uid="uid://d2vf3xgr84oy1" path="res://assets/props/TrashPiles/SM_TrashPile_A_SM_MetalContainer_A_001.res" id="43_x1w5j"]
+[ext_resource type="ArrayMesh" uid="uid://cyut0tvmbm8px" path="res://assets/props/TrashPiles/SM_TrashPile_B_Cube.res" id="44_dbacm"]
 [ext_resource type="PackedScene" uid="uid://du6skq86d20dq" path="res://assets/prefab/Props/SM_Car_A.tscn" id="49_dqpcs"]
 [ext_resource type="PackedScene" uid="uid://ld3lylhwgk5" path="res://assets/prefab/Props/SM_MaterialHandler_A.tscn" id="50_t1xim"]
 
@@ -2160,6 +2163,11 @@ transform = Transform3D(-3.5890365, 0, 0.60697514, 0, 3.64, 0, -0.60697514, 0, -
 mesh = ExtResource("38_6ygc8")
 surface_material_override/0 = ExtResource("39_6fosp")
 
+[node name="SmTrashHouseASmTrashHouseA4" type="MeshInstance3D" parent="." unique_id=995801891]
+transform = Transform3D(-1.4920022, 0, -0.54957134, 0, 1.59, 0, 0.54957134, 0, -1.4920022, 9.613377, 0.059380293, -2.5396347)
+mesh = ExtResource("38_6ygc8")
+surface_material_override/0 = ExtResource("39_6fosp")
+
 [node name="SmTrashHouseASmTrashHouseA2" type="MeshInstance3D" parent="." unique_id=373862090]
 transform = Transform3D(1.5719632, 0, -0.6067591, 0, 1.685, 0, 0.6067591, 0, 1.5719632, 52.596672, 0.059380293, -1.2987432)
 mesh = ExtResource("38_6ygc8")
@@ -2190,6 +2198,11 @@ transform = Transform3D(-2.3047535, 0, -0.61346275, 0, 2.385, 0, 0.61346275, 0, 
 mesh = ExtResource("41_isnu2")
 surface_material_override/0 = ExtResource("39_6fosp")
 
+[node name="SmTrashHouseCSmTrashHouseC5" type="MeshInstance3D" parent="." unique_id=228142963]
+transform = Transform3D(-0.4063248, 0, 0.48798066, 0, 0.635, 0, -0.48798066, 0, -0.4063248, 16.22702, 0.04439926, -23.307165)
+mesh = ExtResource("41_isnu2")
+surface_material_override/0 = ExtResource("39_6fosp")
+
 [node name="SmTrashHouseCSmTrashHouseC2" type="MeshInstance3D" parent="." unique_id=159203611]
 transform = Transform3D(1.7849624, 0, -1.5818137, 0, 2.385, 0, 1.5818137, 0, 1.7849624, 49.720623, 0.04439926, 26.266342)
 mesh = ExtResource("41_isnu2")
@@ -2204,6 +2217,26 @@ surface_material_override/0 = ExtResource("39_6fosp")
 transform = Transform3D(2.0390081, 0, 1.237203, 0, 2.385, 0, -1.237203, 0, 2.0390081, 49.905457, 0.044397354, -31.059166)
 mesh = ExtResource("41_isnu2")
 surface_material_override/0 = ExtResource("39_6fosp")
+
+[node name="SmTrashPileA" type="MeshInstance3D" parent="." unique_id=370870432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.549103, 0.6834936, -11.714381)
+mesh = ExtResource("42_pk5mu")
+
+[node name="SmTrashPileA2" type="MeshInstance3D" parent="." unique_id=1104305406]
+transform = Transform3D(0.83843285, 0, -0.5450049, 0, 1, 0, 0.5450049, 0, 0.83843285, 44.08505, 0.6834936, 17.295616)
+mesh = ExtResource("42_pk5mu")
+
+[node name="SmTrashPileASmMetalContainerA001" type="MeshInstance3D" parent="." unique_id=2117292922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2361913, 2.416918, -13.309249)
+mesh = ExtResource("43_x1w5j")
+
+[node name="SmTrashPileB2" type="MeshInstance3D" parent="." unique_id=85391081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.3036222, 0.5735564, -26.524574)
+mesh = ExtResource("27_4l7rc")
+
+[node name="SmTrashPileBCube" type="MeshInstance3D" parent="." unique_id=668470914]
+transform = Transform3D(1, 0, 0, 0, 0.92236286, 0.38632464, 0, -0.38632464, 0.92236286, 5.0647335, 0.5735564, -26.524574)
+mesh = ExtResource("44_dbacm")
 
 [editable path="GameView"]
 [editable path="GameView/HBoxContainer/SubViewportContainer/SubViewport/Player3D2"]

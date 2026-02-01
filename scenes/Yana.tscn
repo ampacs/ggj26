@@ -194,13 +194,14 @@ size = Vector3(9.908353, 48.69279, 58.720226)
 environment = SubResource("Environment_8el2m")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=525878485]
-transform = Transform3D(0.17647353, -0.80965453, 0.5597469, -0.24058792, 0.5159424, 0.82214415, -0.9544499, -0.279755, -0.103742935, 31.045214, 17.45096, 4.4677563)
-light_color = Color(0.15781015, 0.22294986, 0.05975566, 1)
-light_energy = 10.407
+transform = Transform3D(-0.6191975, 0.44560555, 0.64655256, 0.34484252, -0.58542633, 0.73372996, 0.70546305, 0.67728245, 0.20883083, 31.045214, 17.45096, 4.4677563)
+light_color = Color(1, 0.2804096, 0.55981374, 1)
+light_energy = 2.581
 light_indirect_energy = 2.407
-light_volumetric_fog_energy = 2.704
+light_volumetric_fog_energy = 3.297
+light_specular = 1.593
 shadow_enabled = true
-shadow_bias = 0.0
+shadow_bias = 2.824
 shadow_normal_bias = 0.0
 shadow_transmittance_bias = 0.06
 shadow_blur = 0.0

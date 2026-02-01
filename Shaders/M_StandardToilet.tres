@@ -7,9 +7,9 @@
 render_priority = 0
 shader = ExtResource("1_wltxt")
 shader_parameter/RandomColor = false
-shader_parameter/ColorParameter = Color(1, 1, 0.65999997, 1)
+shader_parameter/ColorParameter = Color(1, 1, 0, 1)
 shader_parameter/TextureParameterTriplanar = ExtResource("2_sgywk")
-shader_parameter/Roughness = 0.2
+shader_parameter/Roughness = 1.0
 shader_parameter/Specular = 0.5
 shader_parameter/triplanar_scale = Vector3(0.5, 0.5, 0.5)
 shader_parameter/triplanar_offset = Vector3(0, 0, 0)

@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://ddg03h4q1cirm"]
+
+[ext_resource type="Shader" uid="uid://oi01r5p8dm17" path="res://Shaders/VS_Ground.tres" id="1_j3vfq"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_j3vfq")
+shader_parameter/ColorParameter = Color(0.35, 0.28309166, 0.22049999, 1)
+shader_parameter/UseGradient = false
+shader_parameter/Roughness = 0.0
+shader_parameter/Specular = 0.5

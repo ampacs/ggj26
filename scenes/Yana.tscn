@@ -2,10 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://c3c7kiwduxnok" path="res://scenes/menus/pause_menu.tscn" id="1_3dw1f"]
 [ext_resource type="PackedScene" uid="uid://cadotjj30ar4m" path="res://scenes/Landscape.tscn" id="1_nl21o"]
-[ext_resource type="PackedScene" path="res://scenes/1_cubic.tscn" id="2_7xcvg"]
-[ext_resource type="Material" path="res://Shaders/M_StandardGround.tres" id="2_pb8jf"]
+[ext_resource type="PackedScene" uid="uid://dnoamyda8dfvv" path="res://scenes/1_cubic.tscn" id="2_7xcvg"]
+[ext_resource type="Material" uid="uid://7esklf7am4tt" path="res://Shaders/M_StandardGround.tres" id="2_pb8jf"]
 [ext_resource type="PackedScene" uid="uid://b88mq3lga11mu" path="res://assets/prefabFix/car_pile_1.tscn" id="3_bu8vt"]
-[ext_resource type="PackedScene" path="res://scenes/game_view.tscn" id="3_wppml"]
+[ext_resource type="PackedScene" uid="uid://b7fa7pd6gg6wr" path="res://scenes/game_view.tscn" id="3_wppml"]
 [ext_resource type="Material" uid="uid://dtqbpdq3svon0" path="res://Shaders/M_Background.tres" id="4_wppml"]
 [ext_resource type="PackedScene" uid="uid://cbtunv1sy4we0" path="res://assets/prefabFix/bin.tscn" id="5_04h7r"]
 [ext_resource type="ArrayMesh" uid="uid://cmsr5totrpfdc" path="res://assets/environment/SM_Background_Cylinder.res" id="5_h1ckg"]
@@ -49,7 +49,7 @@ sky = SubResource("Sky_5hyia")
 tonemap_exposure = 2.3
 fog_enabled = true
 fog_mode = 1
-fog_light_color = Color(0.307255, 0.39, 0.12869999, 1)
+fog_light_color = Color(0.28, 0.21812001, 0.061600007, 1)
 fog_density = 0.9
 fog_sky_affect = 0.844
 fog_depth_begin = -10.0

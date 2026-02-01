@@ -194,6 +194,9 @@ func finalizeThrow() -> void:
 
 		return
 
+	var itemThrowableComponent: ItemThrowableComponent = heldItem.get_component(ItemThrowableComponent)
+	itemThrowableComponent.throw()
+
 	var held_item_rigidbody: ItemRigidbodyComponent = heldItem.get_component(ItemRigidbodyComponent)
 	if held_item_rigidbody == null:
 		return

@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cciwtgyvnl17r"]
+
+[resource]
+cull_mode = 2
+diffuse_mode = 3
+specular_mode = 2
+disable_fog = true
+albedo_color = Color(0.8320379, 0.87518686, 0.59928954, 1)
+emission_enabled = true
+emission = Color(0.33, 0.33, 0, 1)
+proximity_fade_enabled = true

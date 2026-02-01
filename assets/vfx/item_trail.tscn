@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://l8ea88dtq3mw"]
+
+[ext_resource type="Script" uid="uid://brqh6t5d1dyrl" path="res://addons/TrailRenderer/Runtime/GD/trail_renderer.gd" id="1_c15ps"]
+[ext_resource type="Material" uid="uid://cciwtgyvnl17r" path="res://Shaders/M_ItemTrail.tres" id="2_2uurl"]
+
+[sub_resource type="Curve" id="Curve_bj5af"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 0.05), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_nfdi1"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[node name="TrailRenderer" type="Node3D" unique_id=1938475591]
+script = ExtResource("1_c15ps")
+lifetime = 0.5
+is_emitting = false
+curve = SubResource("Curve_bj5af")
+material = ExtResource("2_2uurl")
+color_gradient = SubResource("Gradient_nfdi1")
+metadata/_custom_type_script = "uid://brqh6t5d1dyrl"

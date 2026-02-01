@@ -60,11 +60,15 @@ func _on_body_entered(body: Node) -> void:
 			var playerMaskActorComponent: ActorMaskEquipperComponent = playerController.actor.get_component(ActorMaskEquipperComponent)
 			if playerMaskActorComponent != null:
 				playerMaskActorComponent.drop()
-	else:
-		smack_sfx.play()
-		_disable()
-		resetMoment = Time.get_unix_time_from_system() + hiddenTimeBeforeReset
-		onDestroyed.emit()
+
+	var itemThrowableComponent: ItemThrowableComponent = item.get_component(ItemThrowableComponent)
+	if itemThrowableComponent != null:
+		itemThrowableComponent.land()
+
+	smack_sfx.play()
+	_disable()
+	resetMoment = Time.get_unix_time_from_system() + hiddenTimeBeforeReset
+	onDestroyed.emit()
 
 func _enable() -> void:
 	collider.set_disabled(false)

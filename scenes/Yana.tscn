@@ -1308,14 +1308,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.38352, 4.1227975, -1.29812
 
 [node name="Player3D2" parent="GameView/HBoxContainer/SubViewportContainer/SubViewport" parent_id_path=PackedInt32Array(1430353953, 1665233511) index="0" unique_id=1246661715]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.548668, 0, -7.139205)
-move_speed = 4.0
 fall_gravity_multiplier = 4.0
 low_jump_gravity_multiplier = 20.0
 debuff_move_speed = 4.0
 
 [node name="Player3D2" parent="GameView/HBoxContainer/SubViewportContainer2/SubViewport" parent_id_path=PackedInt32Array(1430353953, 754812516) index="0" unique_id=1241094078]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.224304, 0, 4.9258842)
-move_speed = 4.0
 debuff_move_speed = 4.0
 
 [node name="PauseMenu" parent="." unique_id=201641814 instance=ExtResource("1_3dw1f")]

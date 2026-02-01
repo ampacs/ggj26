@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://c1v2c2qo82g0k"]
 
-[ext_resource type="PackedScene" uid="uid://dnoamyda8dfvv" path="res://scenes/1_cubic.tscn" id="1_5hyia"]
+[ext_resource type="PackedScene" path="res://scenes/1_cubic.tscn" id="1_5hyia"]
 [ext_resource type="Material" uid="uid://bsdxo2f42kn8n" path="res://Shaders/M_StandardWalls.tres" id="1_hvubb"]
 [ext_resource type="PackedScene" uid="uid://b7fa7pd6gg6wr" path="res://scenes/game_view.tscn" id="2_5hyia"]
+[ext_resource type="PackedScene" uid="uid://vox71nc31f15" path="res://scenes/winningCondition/winning_condition.tscn" id="2_j88v8"]
 [ext_resource type="PackedScene" uid="uid://cqg3q3ol4k466" path="res://scenes/items/throwable/throwable_can_a.tscn" id="3_8el2m"]
 [ext_resource type="PackedScene" uid="uid://cg1strmb5jvf0" path="res://scenes/items/throwable/throwable_can_b.tscn" id="5_xhcdp"]
 [ext_resource type="PackedScene" uid="uid://qxw47dr0rv6p" path="res://scenes/items/throwable/throwable_cup_a.tscn" id="6_hvubb"]
@@ -55,6 +56,9 @@ shape = SubResource("BoxShape3D_a141m")
 transform = Transform3D(256, 0, 0, 0, 1, 0, 0, 0, 256, 0, 0, 0)
 material_override = ExtResource("1_hvubb")
 mesh = SubResource("BoxMesh_3dnxu")
+
+[node name="ItemMask" parent="Environment/Floor" unique_id=1470653154 instance=ExtResource("9_hvubb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.450019, 0.5991631, 1.6201286)
 
 [node name="1Mcubes" type="Node3D" parent="Environment" unique_id=1809547852]
 
@@ -109,7 +113,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4272413, 3.5926218, -7.3306
 [node name="ItemThrowable" parent="Items" unique_id=2072047785 instance=ExtResource("3_8el2m")]
 transform = Transform3D(0.99999493, 0, -0.0031764938, 0, 1, 0, 0.0031764938, 0, 0.99999493, 0, 0, 0)
 
-[node name="ItemMask" parent="Items" unique_id=1470653154 instance=ExtResource("9_hvubb")]
+[node name="ItemMask" parent="Items" unique_id=796066593 instance=ExtResource("9_hvubb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28549457, 0.0991631, -6.433779)
 
 [node name="ItemThrowableCan" parent="Items" unique_id=266584529 instance=ExtResource("3_8el2m")]
@@ -130,4 +134,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5874643, 7.207023, -6.0303
 [node name="ItemThrowableCupA3" parent="Items" unique_id=776572323 instance=ExtResource("9_ij2ya")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1626492, 7.1852436, -7.201024)
 
+[node name="WinningCondition" parent="." unique_id=1118259956 instance=ExtResource("2_j88v8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.122172, 0.012726545, 1.4206197)
+
 [node name="GameView" parent="." unique_id=1430353953 instance=ExtResource("2_5hyia")]
+
+[editable path="WinningCondition"]
+[editable path="GameView"]
+[editable path="GameView/HBoxContainer/SubViewportContainer/SubViewport/Player3D2"]
+[editable path="GameView/HBoxContainer/SubViewportContainer/SubViewport/Player3D2/ReplaceWithPlayerScene/SM_Raccoon2"]
+[editable path="GameView/HBoxContainer/SubViewportContainer2/SubViewport/Player3D2"]
+[editable path="GameView/HBoxContainer/SubViewportContainer2/SubViewport/Player3D2/ReplaceWithPlayerScene/SM_Raccoon2"]

@@ -4,6 +4,14 @@
 [ext_resource type="PackedScene" uid="uid://bu7qd6yq042lo" path="res://scenes/player_rb_3d.tscn" id="2_u2e3f"]
 [ext_resource type="Material" path="res://Shaders/M_StandardRaccoonP1.tres" id="3_nc4dn"]
 [ext_resource type="Material" path="res://Shaders/M_StandardRaccoonP2.tres" id="3_u2e3f"]
+[ext_resource type="Material" uid="uid://dqbdkrvcy0rbl" path="res://Shaders/M_Player1.tres" id="3_u2e3f"]
+[ext_resource type="Texture2D" uid="uid://dfgcx7mh8w0vp" path="res://assets/finalGameStates/winner_state.png" id="4_na2vj"]
+[ext_resource type="Material" uid="uid://ciqbjrt50iasd" path="res://Shaders/M_Player2.tres" id="4_nc4dn"]
+[ext_resource type="Script" uid="uid://dmr15oi5mtmvx" path="res://scenes/final_game_bg.gd" id="4_rljdn"]
+[ext_resource type="Texture2D" uid="uid://bpn0gjbnvhgjo" path="res://assets/finalGameStates/loser_state.png" id="6_8bnbg"]
+[ext_resource type="Texture2D" uid="uid://co2hp0435pe7r" path="res://assets/menus/Buttons/Normal/restart_normal.png" id="8_24jv3"]
+[ext_resource type="Script" uid="uid://dwyb1h1sluswd" path="res://scenes/restart_button.gd" id="9_noji5"]
+[ext_resource type="Texture2D" uid="uid://c4uxert5f0c3x" path="res://assets/menus/Buttons/Selected/restart_pressed.png" id="9_sbqlh"]
 
 [node name="GameView" type="Control" unique_id=1430353953 node_paths=PackedStringArray("box", "viewports")]
 layout_mode = 3
@@ -55,8 +63,36 @@ text = "Player 1"
 [node name="Player3D2" parent="HBoxContainer/SubViewportContainer/SubViewport" unique_id=1246661715 instance=ExtResource("2_u2e3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
 
-[node name="SM_Raccoon" parent="HBoxContainer/SubViewportContainer/SubViewport/Player3D2/ReplaceWithPlayerScene/SM_Raccoon2" parent_id_path=PackedInt32Array(1246661715, 1353521536) index="0" unique_id=988427560]
-surface_material_override/0 = ExtResource("3_nc4dn")
+[node name="SM_Raccoon" parent="HBoxContainer/SubViewportContainer/SubViewport/Player3D2/ReplaceWithPlayerScene/SM_Raccoon2" parent_id_path=PackedInt32Array(1246661715, 1353521536) index="0" unique_id=1128789918]
+surface_material_override/0 = ExtResource("3_u2e3f")
+
+[node name="Panel" type="Panel" parent="HBoxContainer/SubViewportContainer/SubViewport" unique_id=781637805]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_rljdn")
+
+[node name="winner" type="TextureRect" parent="HBoxContainer/SubViewportContainer/SubViewport/Panel" unique_id=1361195227]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_na2vj")
+expand_mode = 3
+
+[node name="lose" type="TextureRect" parent="HBoxContainer/SubViewportContainer/SubViewport/Panel" unique_id=1329363245]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_8bnbg")
+expand_mode = 3
 
 [node name="SubViewportContainer2" type="SubViewportContainer" parent="HBoxContainer" unique_id=1466761237]
 layout_mode = 2
@@ -91,8 +127,56 @@ horizontal_alignment = 2
 [node name="Player3D2" parent="HBoxContainer/SubViewportContainer2/SubViewport" unique_id=1241094078 instance=ExtResource("2_u2e3f")]
 playerId = "player2"
 
-[node name="SM_Raccoon" parent="HBoxContainer/SubViewportContainer2/SubViewport/Player3D2/ReplaceWithPlayerScene/SM_Raccoon2" parent_id_path=PackedInt32Array(1241094078, 1353521536) index="0" unique_id=988427560]
-surface_material_override/0 = ExtResource("3_u2e3f")
+[node name="SM_Raccoon" parent="HBoxContainer/SubViewportContainer2/SubViewport/Player3D2/ReplaceWithPlayerScene/SM_Raccoon2" parent_id_path=PackedInt32Array(1241094078, 1353521536) index="0" unique_id=1128789918]
+surface_material_override/0 = ExtResource("4_nc4dn")
+
+[node name="Panel" type="Panel" parent="HBoxContainer/SubViewportContainer2/SubViewport" unique_id=2019219009]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_rljdn")
+
+[node name="winner" type="TextureRect" parent="HBoxContainer/SubViewportContainer2/SubViewport/Panel" unique_id=298390412]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_na2vj")
+expand_mode = 3
+
+[node name="lose" type="TextureRect" parent="HBoxContainer/SubViewportContainer2/SubViewport/Panel" unique_id=721667420]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_8bnbg")
+expand_mode = 3
+
+[node name="continue" type="TextureButton" parent="." unique_id=1400125309]
+custom_minimum_size = Vector2(120, 41)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -57.5
+offset_bottom = -16.499878
+grow_horizontal = 2
+grow_vertical = 0
+texture_normal = ExtResource("8_24jv3")
+texture_pressed = ExtResource("9_sbqlh")
+texture_focused = ExtResource("9_sbqlh")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("9_noji5")
+
+[connection signal="pressed" from="continue" to="." method="_on_continue_pressed"]
 
 [editable path="HBoxContainer/SubViewportContainer/SubViewport/Player3D2"]
 [editable path="HBoxContainer/SubViewportContainer/SubViewport/Player3D2/ReplaceWithPlayerScene/SM_Raccoon2"]

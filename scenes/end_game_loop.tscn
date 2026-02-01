@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bbcqs5pybycmn"]
+
+[ext_resource type="Script" uid="uid://uhbc8vgrpfob" path="res://scenes/end_game_loop.gd" id="1_3efv6"]
+[ext_resource type="PackedScene" uid="uid://vox71nc31f15" path="res://scenes/winningCondition/winning_condition.tscn" id="2_cmjah"]
+[ext_resource type="PackedScene" uid="uid://b7fa7pd6gg6wr" path="res://scenes/game_view.tscn" id="3_qxa5v"]
+
+[node name="EndGameLoop" type="Node3D" unique_id=2051313962]
+script = ExtResource("1_3efv6")
+
+[node name="WinningCondition" parent="." unique_id=1118259956 instance=ExtResource("2_cmjah")]
+
+[node name="GameView" parent="." unique_id=1430353953 instance=ExtResource("3_qxa5v")]

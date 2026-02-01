@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://cb0kynfx30cgh" path="res://scenes/items/cone.tscn" id="7_itvw6"]
 [ext_resource type="AudioStream" uid="uid://bla2kf3jqefjs" path="res://assets/sound/Throw Sound/Throw Sound Cartoonish.wav" id="8_0m680"]
 [ext_resource type="AudioStream" uid="uid://cdabvpdyg0wbg" path="res://assets/sound/Sound when Grab The Mask/Marvelous-_1.mp3" id="10_oiq1j"]
+[ext_resource type="AudioStream" uid="uid://c2fniucu2gfjx" path="res://assets/sound/Grab Sound/Grab.mp3" id="10_ppti3"]
 [ext_resource type="AudioStream" uid="uid://bna82hv1cslcf" path="res://assets/sound/Sound when Grab The Mask/Marvelous-_2.mp3" id="11_sl473"]
 [ext_resource type="AudioStream" uid="uid://niusm5km2vv6" path="res://assets/sound/Sound when Grab The Mask/Scrumptious-_1.mp3" id="12_fondu"]
 [ext_resource type="AudioStream" uid="uid://w07wb4gsf8ib" path="res://assets/sound/Sound when Grab The Mask/Scrumptious-_2.mp3" id="13_d6iv3"]
@@ -164,6 +165,7 @@ stream = ExtResource("8_0m680")
 volume_db = -15.0
 
 [node name="grabSfx" type="AudioStreamPlayer" parent="." unique_id=300932614]
+stream = ExtResource("10_ppti3")
 
 [node name="grabMaskSfx" type="AudioStreamPlayer" parent="." unique_id=130786605]
 stream = SubResource("AudioStreamRandomizer_iuoff")

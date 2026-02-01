@@ -33,8 +33,12 @@
 [ext_resource type="PackedScene" uid="uid://cqg3q3ol4k466" path="res://scenes/items/throwable/throwable_can_a.tscn" id="36_3iidx"]
 [ext_resource type="PackedScene" uid="uid://vox71nc31f15" path="res://scenes/winningCondition/winning_condition.tscn" id="37_cmdcp"]
 [ext_resource type="PackedScene" uid="uid://ddke88333ufui" path="res://assets/prefab/Foliage/Grass/SM_Grass_A.glb" id="37_x1w5j"]
+[ext_resource type="ArrayMesh" uid="uid://bjdy83yyv4073" path="res://assets/environment/Backgroundbuildings/SM_TrashHouse_A_SM_TrashHouse_A.res" id="38_6ygc8"]
 [ext_resource type="PackedScene" uid="uid://dhx0rekr07whc" path="res://assets/prefab/Foliage/Grass/SM_Grass_B.glb" id="38_dbacm"]
+[ext_resource type="Material" uid="uid://n2rjfgqwyk12" path="res://Shaders/M_StandardProps.tres" id="39_6fosp"]
 [ext_resource type="PackedScene" uid="uid://dil1hc4c7li3o" path="res://assets/prefab/Foliage/Grass/SM_Grass_C.glb" id="39_l17ed"]
+[ext_resource type="ArrayMesh" uid="uid://bnrjpufo4307a" path="res://assets/environment/Backgroundbuildings/SM_TrashHouse_B_Plane_016.res" id="40_3iidx"]
+[ext_resource type="ArrayMesh" uid="uid://b76guvgxoucuk" path="res://assets/environment/Backgroundbuildings/SM_TrashHouse_C_SM_TrashHouse_C.res" id="41_isnu2"]
 [ext_resource type="PackedScene" uid="uid://du6skq86d20dq" path="res://assets/prefab/Props/SM_Car_A.tscn" id="49_dqpcs"]
 [ext_resource type="PackedScene" uid="uid://ld3lylhwgk5" path="res://assets/prefab/Props/SM_MaterialHandler_A.tscn" id="50_t1xim"]
 
@@ -190,6 +194,7 @@ size = Vector3(9.908353, 48.69279, 58.720226)
 [node name="MechanicsGym2" type="Node3D" unique_id=1468441563]
 
 [node name="Landscape" parent="." unique_id=2039633298 instance=ExtResource("1_nl21o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.011413)
 
 [node name="Environment" type="Node3D" parent="." unique_id=102310706]
 
@@ -2149,6 +2154,56 @@ transform = Transform3D(1.7258351, 0, 0, 0, 1, 0, 0, 0, 2.1404889, 29.114374, 0.
 
 [node name="WinningCondition2" parent="." unique_id=849184535 instance=ExtResource("37_cmdcp")]
 transform = Transform3D(1.6962693, 0, 0, 0, 1, 0, 0, 0, 1.6659284, 31.689617, 0.01272881, -27.845205)
+
+[node name="SmTrashHouseASmTrashHouseA" type="MeshInstance3D" parent="." unique_id=1118780819]
+transform = Transform3D(-3.5890365, 0, 0.60697514, 0, 3.64, 0, -0.60697514, 0, -3.5890365, -6.3250103, 0.059380293, -18.478716)
+mesh = ExtResource("38_6ygc8")
+surface_material_override/0 = ExtResource("39_6fosp")
+
+[node name="SmTrashHouseASmTrashHouseA2" type="MeshInstance3D" parent="." unique_id=373862090]
+transform = Transform3D(1.5719632, 0, -0.6067591, 0, 1.685, 0, 0.6067591, 0, 1.5719632, 52.596672, 0.059380293, -1.2987432)
+mesh = ExtResource("38_6ygc8")
+surface_material_override/0 = ExtResource("39_6fosp")
+
+[node name="SmTrashHouseASmTrashHouseA3" type="MeshInstance3D" parent="." unique_id=570200269]
+transform = Transform3D(1.4413803, 0, -0.8727244, 0, 1.685, 0, 0.8727244, 0, 1.4413803, 52.596672, 0.059380293, 12.807168)
+mesh = ExtResource("38_6ygc8")
+surface_material_override/0 = ExtResource("39_6fosp")
+
+[node name="SmTrashHouseBPlane016" type="MeshInstance3D" parent="." unique_id=304666015]
+transform = Transform3D(-2.3047676, 0, 1.9746573, 0, 3.0349998, 0, -1.9746573, 0, -2.3047676, 8.630398, -9.536743e-07, -37.73853)
+mesh = ExtResource("40_3iidx")
+surface_material_override/0 = ExtResource("39_6fosp")
+
+[node name="SmTrashHouseBPlane018" type="MeshInstance3D" parent="." unique_id=1050015030]
+transform = Transform3D(-0.95065325, 0, -1.1277782, 0, 1.475, 0, 1.1277782, 0, -0.95065325, 13.469624, -9.536743e-07, 25.060513)
+mesh = ExtResource("40_3iidx")
+surface_material_override/0 = ExtResource("39_6fosp")
+
+[node name="SmTrashHouseBPlane017" type="MeshInstance3D" parent="." unique_id=2025424371]
+transform = Transform3D(3.016944, 0, -0.3305691, 0, 3.0350003, 0, 0.3305691, 0, 3.016944, 57.574104, -9.536743e-07, -0.01960373)
+mesh = ExtResource("40_3iidx")
+surface_material_override/0 = ExtResource("39_6fosp")
+
+[node name="SmTrashHouseCSmTrashHouseC" type="MeshInstance3D" parent="." unique_id=675002267]
+transform = Transform3D(-2.3047535, 0, -0.61346275, 0, 2.385, 0, 0.61346275, 0, -2.3047535, -0.06563187, 0.04439926, 6.595768)
+mesh = ExtResource("41_isnu2")
+surface_material_override/0 = ExtResource("39_6fosp")
+
+[node name="SmTrashHouseCSmTrashHouseC2" type="MeshInstance3D" parent="." unique_id=159203611]
+transform = Transform3D(1.7849624, 0, -1.5818137, 0, 2.385, 0, 1.5818137, 0, 1.7849624, 49.720623, 0.04439926, 26.266342)
+mesh = ExtResource("41_isnu2")
+surface_material_override/0 = ExtResource("39_6fosp")
+
+[node name="SmTrashHouseCSmTrashHouseC4" type="MeshInstance3D" parent="." unique_id=1852280396]
+transform = Transform3D(0.8944434, 0, 0.19286264, 0, 0.91499996, 0, -0.19286264, 0, 0.8944434, 49.720623, 0.04439926, -11.855782)
+mesh = ExtResource("41_isnu2")
+surface_material_override/0 = ExtResource("39_6fosp")
+
+[node name="SmTrashHouseCSmTrashHouseC3" type="MeshInstance3D" parent="." unique_id=964789775]
+transform = Transform3D(2.0390081, 0, 1.237203, 0, 2.385, 0, -1.237203, 0, 2.0390081, 49.905457, 0.044397354, -31.059166)
+mesh = ExtResource("41_isnu2")
+surface_material_override/0 = ExtResource("39_6fosp")
 
 [editable path="GameView"]
 [editable path="GameView/HBoxContainer/SubViewportContainer/SubViewport/Player3D2"]

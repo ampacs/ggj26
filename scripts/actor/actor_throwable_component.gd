@@ -3,6 +3,7 @@ class_name ActorThrowableComponent extends ActorComponent
 @export_group("References")
 @export var playerController: PlayerController
 @export var rigidbody: RigidBody3D
+@export var playerAnimationController: PlayerAnimationStateController
 
 @export_group("Item Anchor")
 @export var itemAnchor: Node3D
@@ -220,6 +221,8 @@ func finalizeThrow() -> void:
 	dropItem(false)
 
 	held_item_rigidbody.rigidbody.apply_central_impulse(throw_impulse)
+
+	playerAnimationController.triggerThrowingState()
 
 func dropItem(inherit_player_velocity: bool = true) -> void:
 	var itemRigidbodyComponent: ItemRigidbodyComponent = heldItem.get_component(ItemRigidbodyComponent)

@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cnf6sej502kjs"]
+
+[ext_resource type="Shader" uid="uid://72tcxf78jhlh" path="res://Shaders/VS_StandardAlt.tres" id="1_gt7xg"]
+[ext_resource type="Texture2D" uid="uid://dpw2n5fa71mc5" path="res://assets/textures/T_Tileables_circles.png" id="2_xchn1"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_gt7xg")
+shader_parameter/RandomColor = true
+shader_parameter/ColorParameter = Color(0.59968686, 0.2949465, 0.17599761, 1)
+shader_parameter/TextureParameterTriplanar = ExtResource("2_xchn1")
+shader_parameter/Roughness = 0.1
+shader_parameter/Specular = 0.5
+shader_parameter/Rim = -0.5
+shader_parameter/triplanar_scale = Vector3(0.4, 0.4, 0.4)
+shader_parameter/triplanar_offset = Vector3(0, 0, 0)
+shader_parameter/triplanar_sharpness = 100.0

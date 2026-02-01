@@ -3,8 +3,9 @@
 [ext_resource type="Script" uid="uid://duax5w4ms00n" path="res://scripts/items/item.gd" id="1_w4qoc"]
 [ext_resource type="Script" uid="uid://tr1ch5i142xo" path="res://scripts/items/item_rigidbody_component.gd" id="2_mofl4"]
 [ext_resource type="Script" uid="uid://4jakahk7f5d8" path="res://scripts/items/item_throwable_component.gd" id="3_qpjtm"]
-[ext_resource type="ArrayMesh" uid="uid://c8gboqxrvhf2" path="res://assets/props/SM_EmptyCup_A_SM_EmptyCup_A.res" id="4_jinsg"]
+[ext_resource type="ArrayMesh" uid="uid://c8gboqxrvhf2" path="res://assets/props/SM_EmptyCup_A.res" id="4_jinsg"]
 [ext_resource type="Script" uid="uid://dgou7y5hgtgmo" path="res://scripts/items/item_damager_component.gd" id="4_mofl4"]
+[ext_resource type="Material" uid="uid://cnf6sej502kjs" path="res://Shaders/M_StandardThrowables.tres" id="5_yo4dv"]
 [ext_resource type="PackedScene" uid="uid://denpao5s0iv7v" path="res://assets/vfx/smoke_puffs.tscn" id="6_qpjtm"]
 [ext_resource type="PackedScene" uid="uid://l8ea88dtq3mw" path="res://assets/vfx/item_trail.tscn" id="7_bydt4"]
 [ext_resource type="AudioStream" uid="uid://bo8rqsmg8iimn" path="res://assets/sound/Object Hits floor/Smack.mp3" id="7_jinsg"]
@@ -46,6 +47,7 @@ transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.05
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="View" unique_id=1818611682]
 transform = Transform3D(-8.742278e-08, 2, -8.742278e-08, 0, -8.742278e-08, -2, -2, -8.742278e-08, 3.821371e-15, 2.3778277e-09, 0.054398358, 0)
+material_override = ExtResource("5_yo4dv")
 mesh = ExtResource("4_jinsg")
 
 [node name="SmokePuffs" parent="." unique_id=961067408 instance=ExtResource("6_qpjtm")]

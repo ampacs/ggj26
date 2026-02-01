@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://4jakahk7f5d8" path="res://scripts/items/item_throwable_component.gd" id="3_eq13u"]
 [ext_resource type="Script" uid="uid://dgou7y5hgtgmo" path="res://scripts/items/item_damager_component.gd" id="4_80c46"]
 [ext_resource type="ArrayMesh" uid="uid://bul5cte7iwrag" path="res://assets/props/SM_EmptyCan_A_SM_EmptyCan_A.res" id="4_ihbpe"]
+[ext_resource type="Material" uid="uid://cnf6sej502kjs" path="res://Shaders/M_StandardThrowables.tres" id="5_bj5af"]
 [ext_resource type="PackedScene" uid="uid://denpao5s0iv7v" path="res://assets/vfx/smoke_puffs.tscn" id="6_yjn7s"]
 [ext_resource type="PackedScene" uid="uid://l8ea88dtq3mw" path="res://assets/vfx/item_trail.tscn" id="7_faq7q"]
 [ext_resource type="AudioStream" uid="uid://bo8rqsmg8iimn" path="res://assets/sound/Object Hits floor/Smack.mp3" id="7_mcl2u"]
@@ -46,12 +47,12 @@ transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.11
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="View" unique_id=1818611682]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+material_override = ExtResource("5_bj5af")
 mesh = ExtResource("4_ihbpe")
 
 [node name="SmokePuffs" parent="." unique_id=961067408 instance=ExtResource("6_yjn7s")]
 
 [node name="TrailRenderer" parent="." unique_id=1938475591 instance=ExtResource("7_faq7q")]
-lifetime = 0.5
 
 [node name="smackSfx" type="AudioStreamPlayer" parent="." unique_id=764707980]
 stream = ExtResource("7_mcl2u")

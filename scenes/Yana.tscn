@@ -1972,6 +1972,7 @@ layers = 129
 mesh = ExtResource("27_4l7rc")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="SmTrashPileB" unique_id=1781071362]
+collision_layer = 129
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SmTrashPileB/StaticBody3D" unique_id=322916498]
 shape = SubResource("ConvexPolygonShape3D_jaj7i")

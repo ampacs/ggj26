@@ -490,7 +490,7 @@ transform = Transform3D(2.036, 0, 0, 0, 1.804, 0, 0, 0, 1.496, 6.8307037, 0.2527
 transform = Transform3D(-0.6292119, 0, -0.7772338, 0, 1, 0, 0.7772338, 0, -0.6292119, -4.2770996, 0.26075864, -29.830444)
 
 [node name="CarPile4" parent="Maze" unique_id=1809952392 instance=ExtResource("18_mwvch")]
-transform = Transform3D(0.99961823, 0, 0, 0, 0.79176027, 0, 0, 0, 1, 1.6074753, 0.28901678, -21.067154)
+transform = Transform3D(0.99961823, 0, 0, 0, 0.79176027, 0, 0, 0, 1, 1.6074753, 0.28901678, -21.073366)
 
 [node name="Bin" parent="Maze" unique_id=935908460 instance=ExtResource("5_04h7r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.224472, -0.00447917, -11.212707)
@@ -1133,7 +1133,7 @@ transform = Transform3D(0.9999175, 0, -0.012845278, 0, 1, 0, 0.012845278, 0, 0.9
 transform = Transform3D(0.13381317, 0, 0.9910065, 0, 1, 0, -0.9910065, 0, 0.13381317, -0.09351921, -0.0044801235, -11.257455)
 
 [node name="TrashContainer2" parent="Maze2" unique_id=1595828914 instance=ExtResource("34_chmiw")]
-transform = Transform3D(0.13381317, 0, 0.9910065, 0, 1, 0, -0.9910065, 0, 0.13381317, 9.161171, 0.98662037, -17.419481)
+transform = Transform3D(0.94594395, 0, 0.32433024, 0, 1, 0, -0.32433024, 0, 0.94594395, 11.0645275, -0.03715855, -17.419483)
 
 [node name="CarPile1" parent="Maze2" unique_id=1594018130 instance=ExtResource("3_bu8vt")]
 transform = Transform3D(0.9643637, 0, -0.26457995, 0, 1, 0, 0.26457995, 0, 0.9643637, -5.851633, 0.29969692, -18.303154)

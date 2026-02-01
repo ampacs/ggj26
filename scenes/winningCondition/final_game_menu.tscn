@@ -14,43 +14,62 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_vpxgs")
 
-[node name="Panel" type="TextureRect" parent="." unique_id=785795696]
+[node name="Background" type="TextureRect" parent="." unique_id=785795696]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = -107.789154
+offset_bottom = 107.789185
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_cslkf")
-expand_mode = 3
+expand_mode = 5
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=688902807]
+[node name="Control" type="Control" parent="." unique_id=1848077949]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -765.0
-offset_top = -388.5
-offset_right = 765.0
-offset_bottom = 388.5
+anchors_preset = 10
+anchor_right = 1.0
 grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 40
-alignment = 1
 
-[node name="Label" type="Label" parent="Panel/VBoxContainer" unique_id=1044565796]
-layout_mode = 2
-size_flags_horizontal = 4
+[node name="Label" type="Label" parent="Control" unique_id=1044565796]
+layout_mode = 0
+offset_top = 96.0
+offset_right = 1152.0
+offset_bottom = 184.0
+size_flags_vertical = 1
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 120
+theme_override_font_sizes/font_size = 64
 text = "Winner player placeholder"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Restart" parent="Panel/VBoxContainer" unique_id=1923891886 instance=ExtResource("3_37u82")]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=688902807]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -360.0
+offset_right = 300.0
+offset_bottom = -64.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 40
+alignment = 2
+
+[node name="Restart" parent="VBoxContainer" unique_id=1923891886 instance=ExtResource("3_37u82")]
+custom_minimum_size = Vector2(600, 128)
 layout_mode = 2
 size_flags_horizontal = 4
+ignore_texture_size = true
+stretch_mode = 5
 
-[node name="Quit" parent="Panel/VBoxContainer" unique_id=1680740220 instance=ExtResource("3_24yfq")]
+[node name="Quit" parent="VBoxContainer" unique_id=1680740220 instance=ExtResource("3_24yfq")]
+custom_minimum_size = Vector2(600, 128)
 layout_mode = 2
 size_flags_horizontal = 4
+ignore_texture_size = true
+stretch_mode = 5

@@ -47,6 +47,9 @@ points = PackedVector3Array(1.8297309, 0.64976424, 0.6382004, -0.117145, 0.58028
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_qxrep"]
 points = PackedVector3Array(-0.6041023, 1.1365037, -0.40479767, -0.04779762, 1.2059873, 0.7772134, -0.32594997, 1.275573, 0.8466598, -0.6105243, 0.923972, 0.7892522, -0.11744462, 1.067054, -0.40479767, -0.027083473, 0.91504204, 0.74128747, -0.53456426, 1.275573, 0.9163648, -0.32600442, 1.2060213, -0.40479767, -0.25646633, 0.99750227, -0.19607055, -0.46502614, 0.9279846, 0.9163648, -0.6041023, 1.2060213, -0.40479767, -0.5344553, 1.067054, -0.40479767, -0.6041023, 1.2059873, 0.8466598, -0.11744462, 1.1365037, -0.40479767, -0.11733571, 0.9279846, 0.8466598, -0.32594997, 1.2859747, 0.8084214, -0.39548805, 1.275573, 0.9163648, -0.04779762, 1.2059873, 0.6381913, -0.6041023, 1.1364696, 0.9163648, -0.04779762, 1.1364696, 0.42972282, -0.1869827, 0.99750227, -0.19607055, -0.53456426, 1.275573, 0.70763767)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_u6cpl"]
+size = Vector3(3.9900513, 2.2558594, 1.6026001)
+
 [node name="CarPile2" type="MeshInstance3D" unique_id=1809952392]
 transform = Transform3D(0.99961823, 0, 0, 0, 0.79176027, 0, 0, 0, 1, 0, 0, 0)
 layers = 129
@@ -99,3 +102,7 @@ shape = SubResource("ConvexPolygonShape3D_lijcm")
 
 [node name="CollisionShape3D30" type="CollisionShape3D" parent="StaticBody3D" unique_id=2062774805]
 shape = SubResource("ConvexPolygonShape3D_qxrep")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" unique_id=187647874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21139511, 0.6279297, 0.064971924)
+shape = SubResource("BoxShape3D_u6cpl")

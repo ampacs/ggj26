@@ -17,7 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://dfoc160v7ln6h" path="res://assets/prefabFix/garbage_bags.tscn" id="19_mwvch"]
 [ext_resource type="PackedScene" uid="uid://3t5u522355iv" path="res://assets/prefabFix/WoodFence1.tscn" id="21_mwvch"]
 [ext_resource type="PackedScene" uid="uid://dbltvd5wmcqwv" path="res://scenes/winningCondition/winning_area.tscn" id="25_n6jrm"]
-[ext_resource type="PackedScene" path="res://assets/prefab/Props/SM_toilet.tscn" id="25_uugrk"]
+[ext_resource type="PackedScene" uid="uid://d1g158isgdab" path="res://assets/prefab/Props/SM_toilet.tscn" id="25_uugrk"]
 [ext_resource type="ArrayMesh" uid="uid://b55md725su46s" path="res://assets/props/TrashPiles/SM_TrashPile_B.res" id="27_4l7rc"]
 [ext_resource type="ArrayMesh" uid="uid://c8it7ce17t6o" path="res://assets/prefab/Foliage/SM_Plant_G_SM_Plant_G.res" id="27_d4mf0"]
 [ext_resource type="PackedScene" uid="uid://belnn634l5c5c" path="res://assets/prefabFix/wheelie_bin.tscn" id="28_6grhy"]

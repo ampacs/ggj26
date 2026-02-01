@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://2esimu5xnvn1"]
+
+[ext_resource type="ArrayMesh" uid="uid://bwh3fe1k12mvs" path="res://assets/props/SM_MetalContainer_A_SM_MetalContainer_A.res" id="1_g25co"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6fosp"]
+size = Vector3(1.2028809, 2.0742188, 2.1177979)
+
+[node name="MetalContainer" type="MeshInstance3D" unique_id=2100825077]
+transform = Transform3D(0.04911123, 0, 0.9987933, 0, 1, 0, -0.9987933, 0, 0.04911123, 0, 0, 0)
+mesh = ExtResource("1_g25co")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=44595714]
+collision_layer = 129
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=184891408]
+transform = Transform3D(1.0000433, 0, 1.244247e-06, 0, 1, 0, -1.244247e-06, 0, 1.0000433, 0.010123253, 0.5371094, -0.04411316)
+shape = SubResource("BoxShape3D_6fosp")

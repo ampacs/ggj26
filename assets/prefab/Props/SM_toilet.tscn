@@ -41,6 +41,7 @@ data = PackedVector3Array(-0.7988, 0.6793, -0.7319, 0.7988, 1.8621, -0.7319, 0.7
 mesh = SubResource("ArrayMesh_11c0y")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=156836908]
+collision_layer = 129
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=507943138]
 shape = SubResource("ConcavePolygonShape3D_qgl31")

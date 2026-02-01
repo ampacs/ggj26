@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cbtunv1sy4we0"]
+
+[ext_resource type="ArrayMesh" uid="uid://cvipli6xdky0b" path="res://assets/props/SM_FullTrashBin_A.res" id="1_2wgb1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mwvch"]
+size = Vector3(0.5697417, 0.9453948, 0.68342185)
+
+[node name="Bin" type="MeshInstance3D" unique_id=935908460]
+layers = 129
+mesh = ExtResource("1_2wgb1")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1282844331]
+collision_layer = 129
+
+[node name="CollisionShape3D7" type="CollisionShape3D" parent="StaticBody3D" unique_id=1051643275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.022373915, 0.47552475, -0.016562462)
+shape = SubResource("BoxShape3D_mwvch")

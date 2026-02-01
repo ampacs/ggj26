@@ -2145,10 +2145,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.716991, 0.0500381, -27.985
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.16001, 0.0500381, 25.456182)
 
 [node name="WinningCondition" parent="." unique_id=1118259956 instance=ExtResource("37_cmdcp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.187176, 0.01272881, 25.488867)
+transform = Transform3D(1.7258351, 0, 0, 0, 1, 0, 0, 0, 2.1404889, 29.114374, 0.01272881, 25.488867)
 
 [node name="WinningCondition2" parent="." unique_id=849184535 instance=ExtResource("37_cmdcp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.689617, 0.01272881, -27.845205)
+transform = Transform3D(1.6962693, 0, 0, 0, 1, 0, 0, 0, 1.6659284, 31.689617, 0.01272881, -27.845205)
 
 [editable path="GameView"]
 [editable path="GameView/HBoxContainer/SubViewportContainer/SubViewport/Player3D2"]

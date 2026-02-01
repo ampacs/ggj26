@@ -34,6 +34,9 @@ class_name PlayerController extends RigidBody3D
 @export var stick_deadzone := 0.15
 @export var invert_y := false
 
+@export var last_movement_direction: Vector3
+@export var is_grounded: bool
+
 var _camera_input_direction := Vector2.ZERO
 var _last_movement_direction := Vector3.BACK
 var _wall_normal: Vector3 = Vector3.ZERO
@@ -52,6 +55,7 @@ signal onStunned
 func _ready() -> void:
 	contact_monitor = true
 	max_contacts_reported = 8
+	last_movement_direction = _last_movement_direction
 	
 	if physics_material_override == null:
 		var mat := PhysicsMaterial.new()
@@ -109,6 +113,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	var grounded := _isGrounded()
+	is_grounded = grounded
 
 	var stick := Input.get_vector(
 		"look_left_%s" % [playerId],
@@ -202,6 +207,7 @@ func _physics_process(delta: float) -> void:
 
 	if move_direction.length() > 0.2:
 		_last_movement_direction = move_direction
+		last_movement_direction = _last_movement_direction
 	var target_angle := Vector3.BACK.signed_angle_to(_last_movement_direction, Vector3.UP)
 	_skin.global_rotation.y = lerp_angle(_skin.rotation.y, target_angle, rotation_speed * delta)
 

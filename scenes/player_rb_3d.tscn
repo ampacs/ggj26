@@ -31,6 +31,7 @@
 [ext_resource type="AudioStream" uid="uid://dwql2g5e7tol5" path="res://assets/sound/Sound After Hit from the throw/O u twat  2.mp3" id="27_qmcby"]
 [ext_resource type="AudioStream" uid="uid://dmc02r21rilrm" path="res://assets/sound/Sound After Hit from the throw/Oh bollocks  1.mp3" id="28_2yumu"]
 [ext_resource type="PackedScene" uid="uid://bdt0i1cinxi38" path="res://assets/vfx/stunned.tscn" id="29_ftby4"]
+[ext_resource type="PackedScene" uid="uid://denpao5s0iv7v" path="res://assets/vfx/smoke_puffs.tscn" id="32_77tbt"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_52vux"]
 radius = 0.1743164
@@ -179,6 +180,9 @@ stream = SubResource("AudioStreamRandomizer_mhi7x")
 
 [node name="Stunned" parent="." unique_id=1638674721 instance=ExtResource("29_ftby4")]
 
+[node name="SmokePuffs" parent="." unique_id=961067408 instance=ExtResource("32_77tbt")]
+
+[connection signal="onJumped" from="." to="SmokePuffs" method="trigger"]
 [connection signal="onStunned" from="." to="Stunned" method="trigger"]
 [connection signal="dropped_mask" from="Actor/ActorMaskEquipperComponent" to="." method="_on_actor_mask_equipper_component_dropped_mask"]
 [connection signal="equipped_mask" from="Actor/ActorMaskEquipperComponent" to="." method="_on_actor_mask_equipper_component_equipped_mask"]

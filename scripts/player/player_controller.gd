@@ -66,6 +66,7 @@ var stun_immunity_until: float = -INF
 
 var hasMaskEquipped := false
 signal onStunned
+signal onJumped
 
 func _ready() -> void:
 	contact_monitor = true
@@ -226,6 +227,7 @@ func _physics_process(delta: float) -> void:
 
 		if is_starting_jump:
 			self.apply_central_impulse(Vector3.UP * jump_impulse * self.mass)
+			onJumped.emit()
 
 	if move_direction.length() > 0.2:
 		_last_movement_direction = move_direction

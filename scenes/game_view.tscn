@@ -32,6 +32,23 @@ handle_input_locally = false
 size = Vector2i(238, 270)
 render_target_update_mode = 4
 
+[node name="Control" type="Control" parent="HBoxContainer/SubViewportContainer/SubViewport" unique_id=1664511397]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="HBoxContainer/SubViewportContainer/SubViewport/Control" unique_id=1552618870]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 88.0
+offset_bottom = 32.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 20
+text = "Player 1"
+
 [node name="Player3D2" parent="HBoxContainer/SubViewportContainer/SubViewport" unique_id=1246661715 instance=ExtResource("2_u2e3f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
 
@@ -44,6 +61,25 @@ stretch = true
 handle_input_locally = false
 size = Vector2i(238, 270)
 render_target_update_mode = 4
+
+[node name="Control2" type="Control" parent="HBoxContainer/SubViewportContainer2/SubViewport" unique_id=1614935096]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+grow_horizontal = 0
+
+[node name="Label" type="Label" parent="HBoxContainer/SubViewportContainer2/SubViewport/Control2" unique_id=2110865511]
+layout_mode = 0
+offset_left = -88.0
+offset_top = 4.0
+offset_right = -8.0
+offset_bottom = 32.0
+scale = Vector2(0.9898332, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 20
+text = "Player 2"
+horizontal_alignment = 2
 
 [node name="Player3D2" parent="HBoxContainer/SubViewportContainer2/SubViewport" unique_id=1241094078 instance=ExtResource("2_u2e3f")]
 playerId = "player2"

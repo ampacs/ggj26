@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bguxwp5b2td3a" path="res://assets/particles/dirt_01.png" id="2_31m52"]
 [ext_resource type="PackedScene" uid="uid://bdt0i1cinxi38" path="res://assets/vfx/stunned.tscn" id="2_u3mbh"]
 [ext_resource type="PackedScene" uid="uid://vw5fnmgen4qt" path="res://assets/vfx/throwable_breaking.tscn" id="3_31m52"]
+[ext_resource type="Texture2D" uid="uid://bp0xid8s7s3of" path="res://assets/particles/star_09.png" id="5_4hvm0"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g2h4r"]
 transparency = 1
@@ -34,18 +35,39 @@ radial_accel_curve = SubResource("CurveTexture_resbj")
 
 [sub_resource type="QuadMesh" id="QuadMesh_rck1y"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_resbj"]
+transparency = 1
+diffuse_mode = 3
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.6719652, 0.6313991, 0.18652725, 1)
+albedo_texture = ExtResource("5_4hvm0")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rck1y"]
+emission_shape = 1
+emission_sphere_radius = 0.5
+gravity = Vector3(0, 5, 0)
+
+[sub_resource type="QuadMesh" id="QuadMesh_rf77a"]
+
 [node name="JumpVFX" type="Node3D" unique_id=118694418]
 
 [node name="SmokePuffs" parent="." unique_id=961067408 instance=ExtResource("1_o42y1")]
 one_shot = false
 
 [node name="Stunned" parent="." unique_id=1638674721 instance=ExtResource("2_u3mbh")]
-emitting = false
 
 [node name="ThrowableBreaking" parent="." unique_id=1608804793 instance=ExtResource("3_31m52")]
 material_override = SubResource("StandardMaterial3D_g2h4r")
+emitting = false
 amount = 3
 lifetime = 0.25
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_etdel")
 draw_pass_1 = SubResource("QuadMesh_rck1y")
+
+[node name="MaskSparkles" type="GPUParticles3D" parent="." unique_id=1944778616]
+material_override = SubResource("StandardMaterial3D_resbj")
+amount = 5
+lifetime = 0.5
+process_material = SubResource("ParticleProcessMaterial_rck1y")
+draw_pass_1 = SubResource("QuadMesh_rf77a")

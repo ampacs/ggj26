@@ -10,6 +10,7 @@ height = 0.049804688
 radius = 0.08984375
 
 [node name="ItemMask" type="RigidBody3D" unique_id=1470653154 node_paths=PackedStringArray("components", "collider")]
+freeze = true
 script = ExtResource("1_yrde0")
 components = [NodePath("ItemComponents/ItemRigidbodyComponent"), NodePath("ItemComponents/ItemMaskComponent")]
 collider = NodePath("CollisionShape3D")

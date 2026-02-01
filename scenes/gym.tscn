@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://c1v2c2qo82g0k"]
 
 [ext_resource type="PackedScene" uid="uid://dnoamyda8dfvv" path="res://scenes/1_cubic.tscn" id="1_5hyia"]
+[ext_resource type="Material" uid="uid://bsdxo2f42kn8n" path="res://Shaders/M_StandardWalls.tres" id="1_hvubb"]
 [ext_resource type="PackedScene" uid="uid://b7fa7pd6gg6wr" path="res://scenes/game_view.tscn" id="2_5hyia"]
-[ext_resource type="PackedScene" uid="uid://cm1eb2ch5sw3m" path="res://scenes/items/item_mask.tscn" id="2_8el2m"]
 [ext_resource type="PackedScene" uid="uid://cqg3q3ol4k466" path="res://scenes/items/throwable/throwable_can_a.tscn" id="3_8el2m"]
 [ext_resource type="PackedScene" uid="uid://cg1strmb5jvf0" path="res://scenes/items/throwable/throwable_can_b.tscn" id="5_xhcdp"]
 [ext_resource type="PackedScene" uid="uid://qxw47dr0rv6p" path="res://scenes/items/throwable/throwable_cup_a.tscn" id="6_hvubb"]
 [ext_resource type="PackedScene" uid="uid://cidt08kik7ubg" path="res://scenes/items/throwable/throwable_trashbag.tscn" id="7_j88v8"]
 [ext_resource type="PackedScene" uid="uid://cyr5sjdhwr1k7" path="res://scenes/items/throwable/throwable_trashpiece_c.tscn" id="8_jilqg"]
+[ext_resource type="PackedScene" uid="uid://cm1eb2ch5sw3m" path="res://scenes/items/item_mask.tscn" id="9_hvubb"]
 [ext_resource type="PackedScene" uid="uid://cuvsyq8cdyu45" path="res://scenes/items/throwable/throwable_trashpiece_d.tscn" id="9_ij2ya"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4duur"]
@@ -52,6 +53,7 @@ shape = SubResource("BoxShape3D_a141m")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/Floor" unique_id=1894721305]
 transform = Transform3D(256, 0, 0, 0, 1, 0, 0, 0, 256, 0, 0, 0)
+material_override = ExtResource("1_hvubb")
 mesh = SubResource("BoxMesh_3dnxu")
 
 [node name="1Mcubes" type="Node3D" parent="Environment" unique_id=1809547852]
@@ -86,27 +88,46 @@ collision_layer = 129
 
 [node name="Items" type="Node" parent="." unique_id=1641200632]
 
-[node name="ItemMask" parent="Items" unique_id=827138187 instance=ExtResource("2_8el2m")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -2)
+[node name="ItemThrowableCan2" parent="Items" unique_id=2061470834 instance=ExtResource("3_8el2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02950573, 3.6388814, -7.712445)
+
+[node name="ItemThrowableCanB2" parent="Items" unique_id=756460092 instance=ExtResource("5_xhcdp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.376401, 3.5968308, -7.1851096)
+
+[node name="ItemThrowableCupA4" parent="Items" unique_id=1163215467 instance=ExtResource("6_hvubb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.50779486, 3.592622, -4.74865)
+
+[node name="ItemThrowableCupA5" parent="Items" unique_id=641110174 instance=ExtResource("7_j88v8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.395509, 3.5939143, -5.1019654)
+
+[node name="ItemThrowableTrashpieceC2" parent="Items" unique_id=1330185995 instance=ExtResource("8_jilqg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0024266, 3.614401, -6.1599026)
+
+[node name="ItemThrowableCupA6" parent="Items" unique_id=1515251236 instance=ExtResource("9_ij2ya")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4272413, 3.5926218, -7.330617)
 
 [node name="ItemThrowable" parent="Items" unique_id=2072047785 instance=ExtResource("3_8el2m")]
+transform = Transform3D(0.99999493, 0, -0.0031764938, 0, 1, 0, 0.0031764938, 0, 0.99999493, 0, 0, 0)
+
+[node name="ItemMask" parent="Items" unique_id=1470653154 instance=ExtResource("9_hvubb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28549457, 0.0991631, -6.433779)
+
+[node name="ItemThrowableCan" parent="Items" unique_id=266584529 instance=ExtResource("3_8el2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.560385, 7.2315035, -7.5828514)
+
+[node name="ItemThrowableCanB" parent="Items" unique_id=37795573 instance=ExtResource("5_xhcdp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.966292, 7.189453, -7.0555162)
+
+[node name="ItemThrowableCupA" parent="Items" unique_id=1419445493 instance=ExtResource("6_hvubb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.082096, 7.185244, -4.6190567)
+
+[node name="ItemThrowableCupA2" parent="Items" unique_id=1211243609 instance=ExtResource("7_j88v8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9854, 7.1865363, -4.972372)
+
+[node name="ItemThrowableTrashpieceC" parent="Items" unique_id=792684228 instance=ExtResource("8_jilqg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5874643, 7.207023, -6.0303087)
+
+[node name="ItemThrowableCupA3" parent="Items" unique_id=776572323 instance=ExtResource("9_ij2ya")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1626492, 7.1852436, -7.201024)
 
 [node name="GameView" parent="." unique_id=1430353953 instance=ExtResource("2_5hyia")]
-
-[node name="ItemThrowableCan" parent="." unique_id=168798799 instance=ExtResource("3_8el2m")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.027175, 0.047082666, 2.7668653)
-
-[node name="ItemThrowableCanB" parent="." unique_id=756460092 instance=ExtResource("5_xhcdp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6212683, 0.0050319834, 3.2942004)
-
-[node name="ItemThrowableCupA" parent="." unique_id=1163215467 instance=ExtResource("6_hvubb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.505464, 0.0008233413, 5.73066)
-
-[node name="ItemThrowableCupA2" parent="." unique_id=641110174 instance=ExtResource("7_j88v8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6021602, 0.0021153986, 5.3773446)
-
-[node name="ItemThrowableTrashpieceC" parent="." unique_id=1330185995 instance=ExtResource("8_jilqg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.000096, 0.022602376, 4.3194075)
-
-[node name="ItemThrowableCupA3" parent="." unique_id=1515251236 instance=ExtResource("9_ij2ya")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4249105, 0.0008231029, 3.1486928)

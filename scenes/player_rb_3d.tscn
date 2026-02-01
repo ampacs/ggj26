@@ -6,6 +6,31 @@
 [ext_resource type="Script" uid="uid://cstgqb74iqhyx" path="res://scripts/actor/actor_mask_equipper_component.gd" id="3_syd7c"]
 [ext_resource type="Script" uid="uid://c0r5vtcn7fclf" path="res://scripts/actor/actor_throwable_component.gd" id="4_1i56v"]
 [ext_resource type="PackedScene" uid="uid://cytddgq6wfq7s" path="res://assets/character/SM_Raccoon.glb" id="4_4k61p"]
+[ext_resource type="Script" path="res://scripts/player/player_animation_state_controller.gd" id="7_4k61p"]
+[ext_resource type="PackedScene" uid="uid://cb0kynfx30cgh" path="res://scenes/items/cone.tscn" id="7_itvw6"]
+[ext_resource type="AudioStream" uid="uid://bla2kf3jqefjs" path="res://assets/sound/Throw Sound/Throw Sound Cartoonish.wav" id="8_0m680"]
+[ext_resource type="AudioStream" uid="uid://cdabvpdyg0wbg" path="res://assets/sound/Sound when Grab The Mask/Marvelous-_1.mp3" id="10_oiq1j"]
+[ext_resource type="AudioStream" uid="uid://c2fniucu2gfjx" path="res://assets/sound/Grab Sound/Grab.mp3" id="10_ppti3"]
+[ext_resource type="AudioStream" uid="uid://bna82hv1cslcf" path="res://assets/sound/Sound when Grab The Mask/Marvelous-_2.mp3" id="11_sl473"]
+[ext_resource type="AudioStream" uid="uid://niusm5km2vv6" path="res://assets/sound/Sound when Grab The Mask/Scrumptious-_1.mp3" id="12_fondu"]
+[ext_resource type="AudioStream" uid="uid://w07wb4gsf8ib" path="res://assets/sound/Sound when Grab The Mask/Scrumptious-_2.mp3" id="13_d6iv3"]
+[ext_resource type="AudioStream" uid="uid://ddmsuhtwuu3gx" path="res://assets/sound/Sound After Hit from the throw/Arshole  1.mp3" id="14_80h6y"]
+[ext_resource type="AudioStream" uid="uid://2okvet2fvsq7" path="res://assets/sound/Sound when Grab The Mask/Splendid  1.mp3" id="14_bk2qa"]
+[ext_resource type="AudioStream" uid="uid://cxsxoptfhsiii" path="res://assets/sound/Sound After Hit from the throw/Arshole  2.mp3" id="15_ftby4"]
+[ext_resource type="AudioStream" uid="uid://seh56etmxee8" path="res://assets/sound/Sound After Hit from the throw/Oi-_2.mp3" id="16_y4p1r"]
+[ext_resource type="AudioStream" uid="uid://ctw554q2ucind" path="res://assets/sound/Sound After Hit from the throw/Ouch-_1.mp3" id="17_ppti3"]
+[ext_resource type="AudioStream" uid="uid://dd2855jo6qck6" path="res://assets/sound/Sound After Hit from the throw/U-donkey-_1.mp3" id="18_77tbt"]
+[ext_resource type="AudioStream" uid="uid://b6w782yj1sc7q" path="res://assets/sound/Sound After Hit from the throw/U-donkey-_2.mp3" id="19_vbas4"]
+[ext_resource type="AudioStream" uid="uid://b62i1d4kwh2i2" path="res://assets/sound/Sound After Hit from the throw/Wanker  1.mp3" id="20_xi3ew"]
+[ext_resource type="AudioStream" uid="uid://dnb12b4dnxo16" path="res://assets/sound/Sound After Hit from the throw/Bloody hell  2.mp3" id="21_yxlsa"]
+[ext_resource type="AudioStream" uid="uid://shjn2kiesfdg" path="res://assets/sound/Sound After Hit from the throw/Bloody hell!.mp3" id="22_btf43"]
+[ext_resource type="AudioStream" uid="uid://d6q6caca8dbn" path="res://assets/sound/Sound After Hit from the throw/Fuck no  1.mp3" id="23_gbbqt"]
+[ext_resource type="AudioStream" uid="uid://d22vsut1i8pe4" path="res://assets/sound/Sound After Hit from the throw/Fuck no  2.mp3" id="24_edju2"]
+[ext_resource type="AudioStream" uid="uid://dsn2tokh57qr" path="res://assets/sound/Sound After Hit from the throw/My goodness  2.mp3" id="25_6d4ii"]
+[ext_resource type="AudioStream" uid="uid://ccujtwq1u4rrr" path="res://assets/sound/Sound After Hit from the throw/O u twat  1.mp3" id="26_70jwa"]
+[ext_resource type="AudioStream" uid="uid://dwql2g5e7tol5" path="res://assets/sound/Sound After Hit from the throw/O u twat  2.mp3" id="27_qmcby"]
+[ext_resource type="AudioStream" uid="uid://dmc02r21rilrm" path="res://assets/sound/Sound After Hit from the throw/Oh bollocks  1.mp3" id="28_2yumu"]
+[ext_resource type="PackedScene" uid="uid://bdt0i1cinxi38" path="res://assets/vfx/stunned.tscn" id="29_ftby4"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_52vux"]
 radius = 0.1743164
@@ -14,6 +39,36 @@ height = 0.6113281
 [sub_resource type="SphereShape3D" id="SphereShape3D_52vux"]
 radius = 0.1
 
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0m680"]
+points = PackedVector3Array(-0.00019574165, 1, -0.00019574165, 0.19498825, -1, -0.9808144, -0.00019574165, -1, -1, -0.19518405, -1, -0.9808144, -0.382733, -1, -0.92404073, -0.5555991, -1, -0.83163667, -0.7071261, -1, -0.7071261, -0.83163667, -1, -0.5555991, -0.92404073, -1, -0.382733, -0.9808144, -1, -0.19518405, -1, -1, -0.00019574165, -0.9808144, -1, 0.19498825, -0.92404073, -1, 0.38253725, -0.83163667, -1, 0.55540323, -0.7071261, -1, 0.7069303, -0.5555991, -1, 0.8314409, -0.382733, -1, 0.92384493, -0.19518405, -1, 0.9806186, -0.00019574165, -1, 1, 0.19498825, -1, 0.9806186, 0.38253725, -1, 0.92384493, 0.55540323, -1, 0.8314409, 0.7069303, -1, 0.7069303, 0.8314409, -1, 0.55540323, 0.92384493, -1, 0.38253725, 0.9806186, -1, 0.19498825, 1, -1, -0.00019574165, 0.9806186, -1, -0.19518405, 0.92384493, -1, -0.382733, 0.8314409, -1, -0.5555991, 0.7069303, -1, -0.7071261, 0.55540323, -1, -0.83163667, 0.38253725, -1, -0.92404073)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_iuoff"]
+streams_count = 6
+stream_0/stream = ExtResource("10_oiq1j")
+stream_1/stream = ExtResource("11_sl473")
+stream_2/stream = ExtResource("12_fondu")
+stream_3/stream = ExtResource("13_d6iv3")
+stream_4/stream = ExtResource("14_bk2qa")
+stream_5/stream = ExtResource("13_d6iv3")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_mhi7x"]
+streams_count = 15
+stream_0/stream = ExtResource("14_80h6y")
+stream_1/stream = ExtResource("15_ftby4")
+stream_2/stream = ExtResource("21_yxlsa")
+stream_3/stream = ExtResource("22_btf43")
+stream_4/stream = ExtResource("23_gbbqt")
+stream_5/stream = ExtResource("24_edju2")
+stream_6/stream = ExtResource("25_6d4ii")
+stream_7/stream = ExtResource("26_70jwa")
+stream_8/stream = ExtResource("27_qmcby")
+stream_9/stream = ExtResource("28_2yumu")
+stream_10/stream = ExtResource("16_y4p1r")
+stream_11/stream = ExtResource("17_ppti3")
+stream_12/stream = ExtResource("18_77tbt")
+stream_13/stream = ExtResource("19_vbas4")
+stream_14/stream = ExtResource("20_xi3ew")
+
 [node name="Player3D" type="RigidBody3D" unique_id=1246661715 node_paths=PackedStringArray("actor")]
 mass = 15.0
 can_sleep = false
@@ -21,11 +76,16 @@ lock_rotation = true
 linear_damp = 0.1
 script = ExtResource("1_rwch6")
 actor = NodePath("Actor")
+move_speed = 4.0
 acceleration = 40.0
 jump_impulse = 7.0
 time_to_reach_speed = 0.01
 air_acceleration_multiplier = 1.1
 low_jump_gravity_multiplier = 6.0
+throw_fov_lerp_speed = 2.0
+stun_shake_duration = 0.5
+stun_shake_strength = 1.0
+stun_shake_smoothing = 5.0
 
 [node name="ItemInteractor" type="Node3D" parent="." unique_id=1506726530 node_paths=PackedStringArray("playerController", "actor")]
 script = ExtResource("2_syd7c")
@@ -43,23 +103,32 @@ script = ExtResource("3_syd7c")
 rigidbody = NodePath("../..")
 maskAnchor = NodePath("../../ReplaceWithPlayerScene/SM_Raccoon2/MaskAnchor")
 
-[node name="ActorThrowableComponent" type="Node" parent="Actor" unique_id=2096972157 node_paths=PackedStringArray("playerController", "rigidbody", "itemAnchor")]
+[node name="ActorThrowableComponent" type="Node" parent="Actor" unique_id=2096972157 node_paths=PackedStringArray("playerController", "rigidbody", "playerAnimationController", "itemAnchor", "vision_cone")]
 script = ExtResource("4_1i56v")
 playerController = NodePath("../..")
 rigidbody = NodePath("../..")
+playerAnimationController = NodePath("../../ViewController")
 itemAnchor = NodePath("../../ReplaceWithPlayerScene/SM_Raccoon2/ItemAnchor")
+vision_cone = NodePath("../../CameraPivot/VisionCone")
 minimumThrowHoldTime = 0.2
 maximumThrowHoldTime = 2.0
 minimumThrowSpeed = 4.0
 maximumThrowSpeed = 12.0
-startThrowAngle = 45.0
-endThrowAngle = 5.0
+throwingAngleDegrees = 30.0
+aim_assist_angle_multiplier = 0.4
+aim_assist_min_distance = 3.0
+
+[node name="ViewController" type="Node" parent="." unique_id=370909796 node_paths=PackedStringArray("playerController", "collider", "rigidbody", "view", "mesh")]
+script = ExtResource("7_4k61p")
+playerController = NodePath("..")
+collider = NodePath("../CollisionShape3D")
+rigidbody = NodePath("..")
+view = NodePath("../ReplaceWithPlayerScene")
+mesh = NodePath("../ReplaceWithPlayerScene/SM_Raccoon2")
 
 [node name="ReplaceWithPlayerScene" type="Node3D" parent="." unique_id=1217038547]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="SM_Raccoon2" parent="ReplaceWithPlayerScene" unique_id=1353521536 instance=ExtResource("4_4k61p")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 
 [node name="MaskAnchor" type="Node3D" parent="ReplaceWithPlayerScene/SM_Raccoon2" unique_id=1475020553]
 transform = Transform3D(1, 0, 0, 0, 0.96592605, -0.2588191, 0, 0.2588191, 0.96592605, 0, 0.48901072, 0.15322125)
@@ -85,5 +154,31 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0)
 current = true
 
+[node name="VisionCone" type="Area3D" parent="CameraPivot" unique_id=1469409877]
+
+[node name="Cone" parent="CameraPivot/VisionCone" unique_id=2064103652 instance=ExtResource("7_itvw6")]
+transform = Transform3D(10, 0, 0, 0, -4.371139e-07, 10, 0, -10, -4.371139e-07, 0, -3.3592826e-09, 9.809216)
+visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CameraPivot/VisionCone" unique_id=1050452471]
+transform = Transform3D(10, 0, 0, 0, -4.371139e-07, 10, 0, -10, -4.371139e-07, 0, 1.2275665e-07, 9.711549)
+shape = SubResource("ConvexPolygonShape3D_0m680")
+
+[node name="throwSfx" type="AudioStreamPlayer" parent="." unique_id=1469612477]
+stream = ExtResource("8_0m680")
+volume_db = -15.0
+
+[node name="grabSfx" type="AudioStreamPlayer" parent="." unique_id=300932614]
+stream = ExtResource("10_ppti3")
+
+[node name="grabMaskSfx" type="AudioStreamPlayer" parent="." unique_id=130786605]
+stream = SubResource("AudioStreamRandomizer_iuoff")
+
+[node name="stunSfx" type="AudioStreamPlayer" parent="." unique_id=1208968134]
+stream = SubResource("AudioStreamRandomizer_mhi7x")
+
+[node name="Stunned" parent="." unique_id=1638674721 instance=ExtResource("29_ftby4")]
+
+[connection signal="onStunned" from="." to="Stunned" method="trigger"]
 [connection signal="dropped_mask" from="Actor/ActorMaskEquipperComponent" to="." method="_on_actor_mask_equipper_component_dropped_mask"]
 [connection signal="equipped_mask" from="Actor/ActorMaskEquipperComponent" to="." method="_on_actor_mask_equipper_component_equipped_mask"]

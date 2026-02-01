@@ -22,6 +22,8 @@ func _process(delta: float) -> void:
 	var is_interacting := Input.is_action_just_pressed("interact_%s" % [playerController.playerId])
 	if !is_interacting:
 		return
+	if playerController != null and playerController.is_stunned():
+		return
 
 	var space_state := self.get_world_3d().direct_space_state
 

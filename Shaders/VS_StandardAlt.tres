@@ -1,4 +1,4 @@
-[gd_resource type="VisualShader" format=3 uid="uid://72tcxf78jhlh"]
+[gd_resource type="VisualShader" format=3 uid="uid://banus57eys2bt"]
 
 [sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_myd8p"]
 input_name = "node_position_world"

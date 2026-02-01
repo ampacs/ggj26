@@ -31,6 +31,7 @@
 [ext_resource type="PackedScene" uid="uid://bcq7ugv47gqlv" path="res://assets/prefabFix/trash_container.tscn" id="34_chmiw"]
 [ext_resource type="PackedScene" uid="uid://cg1strmb5jvf0" path="res://scenes/items/throwable/throwable_can_b.tscn" id="35_6fosp"]
 [ext_resource type="PackedScene" uid="uid://cqg3q3ol4k466" path="res://scenes/items/throwable/throwable_can_a.tscn" id="36_3iidx"]
+[ext_resource type="PackedScene" uid="uid://vox71nc31f15" path="res://scenes/winningCondition/winning_condition.tscn" id="37_cmdcp"]
 [ext_resource type="PackedScene" uid="uid://ddke88333ufui" path="res://assets/prefab/Foliage/Grass/SM_Grass_A.glb" id="37_x1w5j"]
 [ext_resource type="PackedScene" uid="uid://dhx0rekr07whc" path="res://assets/prefab/Foliage/Grass/SM_Grass_B.glb" id="38_dbacm"]
 [ext_resource type="PackedScene" uid="uid://dil1hc4c7li3o" path="res://assets/prefab/Foliage/Grass/SM_Grass_C.glb" id="39_l17ed"]
@@ -2128,6 +2129,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.716991, 0.0500381, -27.985
 
 [node name="WinningArea2" parent="." unique_id=253171848 instance=ExtResource("25_n6jrm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.16001, 0.0500381, 25.456182)
+
+[node name="WinningCondition" parent="." unique_id=1118259956 instance=ExtResource("37_cmdcp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.187176, 0.01272881, 25.488867)
+
+[node name="WinningCondition2" parent="." unique_id=849184535 instance=ExtResource("37_cmdcp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.689617, 0.01272881, -27.845205)
 
 [editable path="GameView"]
 [editable path="GameView/HBoxContainer/SubViewportContainer/SubViewport/Player3D2"]

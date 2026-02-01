@@ -82,6 +82,7 @@ jump_impulse = 7.0
 time_to_reach_speed = 0.01
 air_acceleration_multiplier = 1.1
 low_jump_gravity_multiplier = 6.0
+throw_fov_lerp_speed = 2.0
 stun_shake_duration = 0.5
 stun_shake_strength = 1.0
 stun_shake_smoothing = 5.0

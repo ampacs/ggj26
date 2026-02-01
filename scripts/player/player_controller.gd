@@ -37,6 +37,10 @@ class_name PlayerController extends RigidBody3D
 @export var last_movement_direction: Vector3
 @export var is_grounded: bool
 
+@export_group("Throw zoom")
+@export_range(1.0, 179.0, 1.0) var throw_hold_fov: float = 45.0
+@export_range(0.0, 30.0, 0.5) var throw_fov_lerp_speed: float = 10.0
+
 @export_group("Camera shake")
 @export_range(0.0, 1.0, 0.01) var stun_shake_duration: float = 0.12
 @export_range(0.0, 1.0, 0.005) var stun_shake_strength: float = 0.05
@@ -48,6 +52,8 @@ var _wall_normal: Vector3 = Vector3.ZERO
 var _stun_shake_time_left: float = 0.0
 var _camera_base_offsets: Vector2 = Vector2.ZERO
 var _camera_shake_offsets: Vector2 = Vector2.ZERO
+var _camera_base_fov: float = 70.0
+var _is_holding_throw: bool = false
 
 var destunnedMoment: float = -INF
 
@@ -64,6 +70,7 @@ func _ready() -> void:
 	max_contacts_reported = 8
 	last_movement_direction = _last_movement_direction
 	_camera_base_offsets = Vector2(_camera.h_offset, _camera.v_offset)
+	_camera_base_fov = _camera.fov
 	
 	if physics_material_override == null:
 		var mat := PhysicsMaterial.new()
@@ -146,6 +153,7 @@ func _physics_process(delta: float) -> void:
 
 	_camera_input_direction = Vector2.ZERO
 	_update_stun_camera_shake(delta)
+	_update_throw_hold_fov(delta)
 
 	if _is_stunned():
 		var vel := self.linear_velocity
@@ -222,6 +230,21 @@ func _start_stun_camera_shake() -> void:
 	if stun_shake_duration <= 0.0 or stun_shake_strength <= 0.0:
 		return
 	_stun_shake_time_left = maxf(_stun_shake_time_left, stun_shake_duration)
+
+func set_throw_hold_active(active: bool) -> void:
+	_is_holding_throw = active
+
+func _update_throw_hold_fov(delta: float) -> void:
+	if _camera == null:
+		return
+
+	var target_fov: float = throw_hold_fov if _is_holding_throw else _camera_base_fov
+	if throw_fov_lerp_speed <= 0.0:
+		_camera.fov = target_fov
+		return
+
+	var t: float = min(1.0, throw_fov_lerp_speed * delta)
+	_camera.fov = lerpf(_camera.fov, target_fov, t)
 
 func _update_stun_camera_shake(delta: float) -> void:
 	if _camera == null:

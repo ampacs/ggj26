@@ -176,8 +176,12 @@ func startThrow() -> void:
 		return
 
 	startThrowTime = Time.get_unix_time_from_system()
+	if playerController != null:
+		playerController.set_throw_hold_active(true)
 
 func finalizeThrow() -> void:
+	if playerController != null:
+		playerController.set_throw_hold_active(false)
 	if heldItem == null:
 		return
 
@@ -225,6 +229,8 @@ func finalizeThrow() -> void:
 	playerAnimationController.triggerThrowingState()
 
 func dropItem(inherit_player_velocity: bool = true) -> void:
+	if playerController != null:
+		playerController.set_throw_hold_active(false)
 	var itemRigidbodyComponent: ItemRigidbodyComponent = heldItem.get_component(ItemRigidbodyComponent)
 	if itemRigidbodyComponent != null:
 		_ignore_player_collision_until_clear(itemRigidbodyComponent.rigidbody)
@@ -295,10 +301,14 @@ func _process(delta: float) -> void:
 	var pressed := Input.is_action_just_pressed("interact_%s" % playerController.playerId)
 
 	if pressed:
+		if playerController != null and heldItem != null:
+			playerController.set_throw_hold_active(true)
 		startThrow();
 
 	var released := Input.is_action_just_released("interact_%s" % playerController.playerId)
 	if released:
+		if playerController != null:
+			playerController.set_throw_hold_active(false)
 		finalizeThrow()
 
 static func project_on_plane(vector: Vector3, surface_normal: Vector3) -> Vector3:

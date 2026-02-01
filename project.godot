@@ -10,8 +10,9 @@ config_version=5
 
 [application]
 
-config/name="GGJ2026"
-run/main_scene="uid://2rgj5osq15u6"
+config/name="Trash Bandits"
+config/version="1.0.0"
+run/main_scene="uid://c316m6ovwsluh"
 config/features=PackedStringArray("4.6", "Mobile")
 config/icon="res://icon.svg"
 

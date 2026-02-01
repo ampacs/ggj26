@@ -21,6 +21,7 @@ class_name PlayerController extends RigidBody3D
 @export_group("Debuffs")
 @export var debuff_move_speed := 2.0
 @export var stun_time: float = 3.
+@export_range(0.0, 10.0, 0.1) var stun_invincibility_time: float = 1.0
 
 @export_group("Physics feel")
 @export_range(0.0, 1.0) var player_friction := 0.0
@@ -56,6 +57,7 @@ var _camera_base_fov: float = 70.0
 var _is_holding_throw: bool = false
 
 var destunnedMoment: float = -INF
+var stun_immunity_until: float = -INF
 
 @onready var _camera_pivot: Node3D = $CameraPivot
 @onready var _camera: Camera3D = %Camera3D
@@ -277,7 +279,12 @@ func _on_actor_mask_equipper_component_dropped_mask() -> void:
 	hasMaskEquipped = false
 
 func stun() -> void:
-	self.stun_sfx.play()
-	destunnedMoment = Time.get_unix_time_from_system() + stun_time
-	onStunned.emit()
 	_start_stun_camera_shake()
+	self.stun_sfx.play()
+	var now: float = Time.get_unix_time_from_system()
+	if now < stun_immunity_until:
+		return
+
+	destunnedMoment = now + stun_time
+	stun_immunity_until = now + stun_time + stun_invincibility_time
+	onStunned.emit()

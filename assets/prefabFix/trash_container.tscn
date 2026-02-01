@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bcq7ugv47gqlv"]
+
+[ext_resource type="ArrayMesh" uid="uid://cbi0slmw3t817" path="res://assets/props/SM_TrashContainer_A.res" id="1_cxg17"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6fosp"]
+size = Vector3(1, 1.2684937, 1.7305908)
+
+[node name="TrashContainer" type="MeshInstance3D" unique_id=1547133946]
+transform = Transform3D(0.13381319, 0, 0.99100655, 0, 1, 0, -0.99100655, 0, 0.13381319, 0, 0, 0)
+mesh = ExtResource("1_cxg17")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=385216034]
+collision_layer = 129
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1898331622]
+transform = Transform3D(1.0000031, 0, 1.7881393e-07, 0, 1, 0, -1.7881393e-07, 0, 1.0000031, 0, 0.61953735, 0.007873535)
+shape = SubResource("BoxShape3D_6fosp")

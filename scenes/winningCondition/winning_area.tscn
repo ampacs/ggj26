@@ -17,6 +17,7 @@ debug_color = Color(1.92523e-07, 0.6007618, 0.697567, 0.41960785)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D" unique_id=223723836]
 transform = Transform3D(1, 0, 0, 0, 0.25, 0, 0, 0, 1, 0.032, 0.012663603, 0)
+visible = false
 mesh = SubResource("CylinderMesh_immml")
 
 [connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]

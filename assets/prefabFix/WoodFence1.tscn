@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://3t5u522355iv"]
+
+[ext_resource type="ArrayMesh" uid="uid://deta5lstbdgkk" path="res://assets/props/M_Roy/SM_Wall_4_Cube_102.res" id="1_xbkwl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dbacm"]
+size = Vector3(1.6871933, 1.749254, 0.05844117)
+
+[node name="SmallWoodFence1" type="MeshInstance3D" unique_id=1479852342]
+mesh = ExtResource("1_xbkwl")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=87700025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.020490587, 0.7345036, -0.036397424)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1306344085]
+shape = SubResource("BoxShape3D_dbacm")

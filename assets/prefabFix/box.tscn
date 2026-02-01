@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cmg0chuywi3g4"]
+
+[ext_resource type="ArrayMesh" uid="uid://wq04lbiqycye" path="res://assets/props/M_Roy/SM_Box_Crate_Cube_112.res" id="1_h7tur"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q4l47"]
+size = Vector3(0.93707466, 0.93707556, 0.93707556)
+
+[node name="Box" type="MeshInstance3D" unique_id=1165549865]
+transform = Transform3D(0.6375024, 0.0021966842, 0.7704452, -0.0045350445, 0.9999893, 0.00090132817, -0.770435, -0.004068611, 0.6375056, 0, 0, 0)
+mesh = ExtResource("1_h7tur")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1929119054]
+collision_layer = 129
+
+[node name="CollisionShape3D13" type="CollisionShape3D" parent="StaticBody3D" unique_id=1903986134]
+transform = Transform3D(1.0000001, 0, 2.9802322e-08, 0, 1, 2.3283064e-10, 8.940697e-08, 0, 1.0000002, 0.011116028, 0.4281848, 0.008347511)
+shape = SubResource("BoxShape3D_q4l47")

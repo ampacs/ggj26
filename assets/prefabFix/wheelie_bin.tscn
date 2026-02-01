@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://belnn634l5c5c"]
+
+[ext_resource type="ArrayMesh" uid="uid://cd61fna2bkel1" path="res://assets/props/SM_WheelieBin_A.res" id="1_j41jx"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ay2l7"]
+size = Vector3(0.5135498, 1.2993774, 0.7531738)
+
+[node name="WheelieBin" type="MeshInstance3D" unique_id=1041261853]
+transform = Transform3D(0.948556, 0, 0.3166094, 0, 1, 0, -0.3166094, 0, 0.948556, 0, 0, 0)
+mesh = ExtResource("1_j41jx")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1339567142]
+collision_layer = 129
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=494031764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.059516907, 0.62094116, -0.1522274)
+shape = SubResource("BoxShape3D_ay2l7")

@@ -37,9 +37,17 @@ class_name PlayerController extends RigidBody3D
 @export var last_movement_direction: Vector3
 @export var is_grounded: bool
 
+@export_group("Camera shake")
+@export_range(0.0, 1.0, 0.01) var stun_shake_duration: float = 0.12
+@export_range(0.0, 1.0, 0.005) var stun_shake_strength: float = 0.05
+@export_range(0.0, 60.0, 1.0) var stun_shake_smoothing: float = 18.0
+
 var _camera_input_direction := Vector2.ZERO
 var _last_movement_direction := Vector3.BACK
 var _wall_normal: Vector3 = Vector3.ZERO
+var _stun_shake_time_left: float = 0.0
+var _camera_base_offsets: Vector2 = Vector2.ZERO
+var _camera_shake_offsets: Vector2 = Vector2.ZERO
 
 var destunnedMoment: float = -INF
 
@@ -55,6 +63,7 @@ func _ready() -> void:
 	contact_monitor = true
 	max_contacts_reported = 8
 	last_movement_direction = _last_movement_direction
+	_camera_base_offsets = Vector2(_camera.h_offset, _camera.v_offset)
 	
 	if physics_material_override == null:
 		var mat := PhysicsMaterial.new()
@@ -136,6 +145,7 @@ func _physics_process(delta: float) -> void:
 	_camera_pivot.rotation.y -= _camera_input_direction.x * delta
 
 	_camera_input_direction = Vector2.ZERO
+	_update_stun_camera_shake(delta)
 
 	if _is_stunned():
 		var vel := self.linear_velocity
@@ -208,6 +218,35 @@ func _physics_process(delta: float) -> void:
 		_last_movement_direction = move_direction
 		last_movement_direction = _last_movement_direction
 
+func _start_stun_camera_shake() -> void:
+	if stun_shake_duration <= 0.0 or stun_shake_strength <= 0.0:
+		return
+	_stun_shake_time_left = maxf(_stun_shake_time_left, stun_shake_duration)
+
+func _update_stun_camera_shake(delta: float) -> void:
+	if _camera == null:
+		return
+	if _stun_shake_time_left <= 0.0:
+		if _camera.h_offset != _camera_base_offsets.x or _camera.v_offset != _camera_base_offsets.y:
+			_camera_shake_offsets = Vector2.ZERO
+			_camera.h_offset = _camera_base_offsets.x
+			_camera.v_offset = _camera_base_offsets.y
+		return
+
+	_stun_shake_time_left = maxf(0.0, _stun_shake_time_left - delta)
+	var time_ratio: float = _stun_shake_time_left / maxf(0.001, stun_shake_duration)
+	var current_strength: float = stun_shake_strength * time_ratio
+
+	var target_offsets := Vector2(
+		randf_range(-1.0, 1.0),
+		randf_range(-1.0, 1.0)
+	).normalized() * current_strength
+
+	var lerp_t: float = min(1.0, stun_shake_smoothing * delta)
+	_camera_shake_offsets = _camera_shake_offsets.lerp(target_offsets, lerp_t)
+	_camera.h_offset = _camera_base_offsets.x + _camera_shake_offsets.x
+	_camera.v_offset = _camera_base_offsets.y + _camera_shake_offsets.y
+
 func _on_actor_mask_equipper_component_equipped_mask() -> void:
 	hasMaskEquipped = true
 
@@ -218,3 +257,4 @@ func stun() -> void:
 	self.stun_sfx.play()
 	destunnedMoment = Time.get_unix_time_from_system() + stun_time
 	onStunned.emit()
+	_start_stun_camera_shake()

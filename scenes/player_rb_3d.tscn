@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://cstgqb74iqhyx" path="res://scripts/actor/actor_mask_equipper_component.gd" id="3_syd7c"]
 [ext_resource type="Script" uid="uid://c0r5vtcn7fclf" path="res://scripts/actor/actor_throwable_component.gd" id="4_1i56v"]
 [ext_resource type="PackedScene" uid="uid://cytddgq6wfq7s" path="res://assets/character/SM_Raccoon.glb" id="4_4k61p"]
-[ext_resource type="Script" uid="uid://8xsws1ag0vik" path="res://scripts/player/player_animation_state_controller.gd" id="7_4k61p"]
+[ext_resource type="Script" path="res://scripts/player/player_animation_state_controller.gd" id="7_4k61p"]
 [ext_resource type="PackedScene" uid="uid://cb0kynfx30cgh" path="res://scenes/items/cone.tscn" id="7_itvw6"]
 [ext_resource type="AudioStream" uid="uid://bla2kf3jqefjs" path="res://assets/sound/Throw Sound/Throw Sound Cartoonish.wav" id="8_0m680"]
 [ext_resource type="AudioStream" uid="uid://cdabvpdyg0wbg" path="res://assets/sound/Sound when Grab The Mask/Marvelous-_1.mp3" id="10_oiq1j"]
@@ -82,6 +82,9 @@ jump_impulse = 7.0
 time_to_reach_speed = 0.01
 air_acceleration_multiplier = 1.1
 low_jump_gravity_multiplier = 6.0
+stun_shake_duration = 0.5
+stun_shake_strength = 1.0
+stun_shake_smoothing = 5.0
 
 [node name="ItemInteractor" type="Node3D" parent="." unique_id=1506726530 node_paths=PackedStringArray("playerController", "actor")]
 script = ExtResource("2_syd7c")

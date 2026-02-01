@@ -2,10 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://c3c7kiwduxnok" path="res://scenes/menus/pause_menu.tscn" id="1_3dw1f"]
 [ext_resource type="PackedScene" uid="uid://cadotjj30ar4m" path="res://scenes/Landscape.tscn" id="1_nl21o"]
-[ext_resource type="PackedScene" uid="uid://dnoamyda8dfvv" path="res://scenes/1_cubic.tscn" id="2_7xcvg"]
+[ext_resource type="PackedScene" path="res://scenes/1_cubic.tscn" id="2_7xcvg"]
 [ext_resource type="Material" uid="uid://7esklf7am4tt" path="res://Shaders/M_StandardGround.tres" id="2_pb8jf"]
 [ext_resource type="PackedScene" uid="uid://b88mq3lga11mu" path="res://assets/prefabFix/car_pile_1.tscn" id="3_bu8vt"]
-[ext_resource type="PackedScene" uid="uid://b7fa7pd6gg6wr" path="res://scenes/game_view.tscn" id="3_wppml"]
+[ext_resource type="PackedScene" path="res://scenes/game_view.tscn" id="3_wppml"]
 [ext_resource type="Material" uid="uid://dtqbpdq3svon0" path="res://Shaders/M_Background.tres" id="4_wppml"]
 [ext_resource type="PackedScene" uid="uid://cbtunv1sy4we0" path="res://assets/prefabFix/bin.tscn" id="5_04h7r"]
 [ext_resource type="ArrayMesh" uid="uid://cmsr5totrpfdc" path="res://assets/environment/SM_Background_Cylinder.res" id="5_h1ckg"]
@@ -17,7 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://dfoc160v7ln6h" path="res://assets/prefabFix/garbage_bags.tscn" id="19_mwvch"]
 [ext_resource type="PackedScene" uid="uid://3t5u522355iv" path="res://assets/prefabFix/WoodFence1.tscn" id="21_mwvch"]
 [ext_resource type="PackedScene" uid="uid://dbltvd5wmcqwv" path="res://scenes/winningCondition/winning_area.tscn" id="25_n6jrm"]
-[ext_resource type="PackedScene" uid="uid://d1g158isgdab" path="res://assets/prefab/Props/SM_toilet.tscn" id="25_uugrk"]
+[ext_resource type="PackedScene" path="res://assets/prefab/Props/SM_toilet.tscn" id="25_uugrk"]
 [ext_resource type="ArrayMesh" uid="uid://b55md725su46s" path="res://assets/props/TrashPiles/SM_TrashPile_B.res" id="27_4l7rc"]
 [ext_resource type="ArrayMesh" uid="uid://c8it7ce17t6o" path="res://assets/prefab/Foliage/SM_Plant_G_SM_Plant_G.res" id="27_d4mf0"]
 [ext_resource type="PackedScene" uid="uid://belnn634l5c5c" path="res://assets/prefabFix/wheelie_bin.tscn" id="28_6grhy"]
@@ -46,7 +46,7 @@ process_mode = 3
 
 [sub_resource type="Environment" id="Environment_8el2m"]
 background_mode = 1
-background_color = Color(0.5211406, 0.5211406, 0.5211405, 1)
+background_color = Color(0.37492386, 0.21718603, 0.3311148, 1)
 background_energy_multiplier = 2.37
 sky = SubResource("Sky_5hyia")
 tonemap_exposure = 2.3
@@ -57,10 +57,10 @@ ssao_light_affect = 0.18
 ssao_ao_channel_affect = 0.15
 fog_enabled = true
 fog_mode = 1
-fog_light_color = Color(0.29634038, 0.43131262, 0.4504212, 1)
+fog_light_color = Color(0.3772946, 0.4145239, 0.40334117, 1)
 fog_light_energy = 2.22
 fog_sun_scatter = 0.3
-fog_density = 0.0191
+fog_density = 0.8667
 fog_sky_affect = 0.702
 fog_height = 496.72
 fog_height_density = -0.6095
@@ -198,7 +198,20 @@ environment = SubResource("Environment_8el2m")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=525878485]
 transform = Transform3D(-0.6191975, 0.44560555, 0.64655256, 0.34484252, -0.58542633, 0.73372996, 0.70546305, 0.67728245, 0.20883083, 31.045214, 17.45096, 4.4677563)
-light_color = Color(1, 0.2804096, 0.55981374, 1)
+light_color = Color(1, 0.4723525, 0.60593307, 1)
+light_energy = 2.581
+light_indirect_energy = 2.407
+light_volumetric_fog_energy = 3.297
+light_specular = 1.593
+shadow_enabled = true
+shadow_bias = 2.824
+shadow_normal_bias = 0.0
+shadow_transmittance_bias = 0.06
+shadow_blur = 0.0
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="Environment" unique_id=734048361]
+transform = Transform3D(-0.6191975, 0.44560555, 0.64655256, 0.34484252, -0.58542633, 0.73372996, 0.70546305, 0.67728245, 0.20883083, 31.045214, 17.45096, 4.4677563)
+light_color = Color(0.5721864, 0.30901483, 0.4317789, 1)
 light_energy = 2.581
 light_indirect_energy = 2.407
 light_volumetric_fog_energy = 3.297

@@ -2,10 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://c3c7kiwduxnok" path="res://scenes/menus/pause_menu.tscn" id="1_3dw1f"]
 [ext_resource type="PackedScene" uid="uid://cadotjj30ar4m" path="res://scenes/Landscape.tscn" id="1_nl21o"]
-[ext_resource type="PackedScene" path="res://scenes/1_cubic.tscn" id="2_7xcvg"]
+[ext_resource type="PackedScene" uid="uid://dnoamyda8dfvv" path="res://scenes/1_cubic.tscn" id="2_7xcvg"]
 [ext_resource type="Material" uid="uid://7esklf7am4tt" path="res://Shaders/M_StandardGround.tres" id="2_pb8jf"]
 [ext_resource type="PackedScene" uid="uid://b88mq3lga11mu" path="res://assets/prefabFix/car_pile_1.tscn" id="3_bu8vt"]
-[ext_resource type="PackedScene" path="res://scenes/game_view.tscn" id="3_wppml"]
+[ext_resource type="PackedScene" uid="uid://b7fa7pd6gg6wr" path="res://scenes/game_view.tscn" id="3_wppml"]
 [ext_resource type="Material" uid="uid://dtqbpdq3svon0" path="res://Shaders/M_Background.tres" id="4_wppml"]
 [ext_resource type="PackedScene" uid="uid://cbtunv1sy4we0" path="res://assets/prefabFix/bin.tscn" id="5_04h7r"]
 [ext_resource type="ArrayMesh" uid="uid://cmsr5totrpfdc" path="res://assets/environment/SM_Background_Cylinder.res" id="5_h1ckg"]
@@ -17,7 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://dfoc160v7ln6h" path="res://assets/prefabFix/garbage_bags.tscn" id="19_mwvch"]
 [ext_resource type="PackedScene" uid="uid://3t5u522355iv" path="res://assets/prefabFix/WoodFence1.tscn" id="21_mwvch"]
 [ext_resource type="PackedScene" uid="uid://dbltvd5wmcqwv" path="res://scenes/winningCondition/winning_area.tscn" id="25_n6jrm"]
-[ext_resource type="PackedScene" path="res://assets/prefab/Props/SM_toilet.tscn" id="25_uugrk"]
+[ext_resource type="PackedScene" uid="uid://d1g158isgdab" path="res://assets/prefab/Props/SM_toilet.tscn" id="25_uugrk"]
 [ext_resource type="ArrayMesh" uid="uid://b55md725su46s" path="res://assets/props/TrashPiles/SM_TrashPile_B.res" id="27_4l7rc"]
 [ext_resource type="ArrayMesh" uid="uid://c8it7ce17t6o" path="res://assets/prefab/Foliage/SM_Plant_G_SM_Plant_G.res" id="27_d4mf0"]
 [ext_resource type="PackedScene" uid="uid://belnn634l5c5c" path="res://assets/prefabFix/wheelie_bin.tscn" id="28_6grhy"]
@@ -270,12 +270,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.38352, 4.1227975, -1.29812
 
 [node name="GameView" parent="." unique_id=1430353953 instance=ExtResource("3_wppml")]
 
-[node name="Player3D2" parent="GameView/HBoxContainer/SubViewportContainer/SubViewport" parent_id_path=PackedInt32Array(1430353953, 1665233511) index="0" unique_id=1246661715]
+[node name="Player3D2" parent="GameView/HBoxContainer/SubViewportContainer/SubViewport" parent_id_path=PackedInt32Array(1430353953, 1665233511) index="1" unique_id=1246661715]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.548668, 0, -7.139205)
 fall_gravity_multiplier = 4.0
 low_jump_gravity_multiplier = 20.0
 
-[node name="Player3D2" parent="GameView/HBoxContainer/SubViewportContainer2/SubViewport" parent_id_path=PackedInt32Array(1430353953, 754812516) index="0" unique_id=1241094078]
+[node name="Player3D2" parent="GameView/HBoxContainer/SubViewportContainer2/SubViewport" parent_id_path=PackedInt32Array(1430353953, 754812516) index="1" unique_id=1241094078]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.224304, 0, 4.9258842)
 
 [node name="PauseMenu" parent="." unique_id=201641814 instance=ExtResource("1_3dw1f")]

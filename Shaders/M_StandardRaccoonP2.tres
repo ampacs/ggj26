@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://davxriha66i28"]
+
+[ext_resource type="Shader" uid="uid://wufkgaihbrd6" path="res://Shaders/VS_Standard.tres" id="1_ptn5g"]
+[ext_resource type="Texture2D" uid="uid://ch5ks6kqxkcjg" path="res://assets/textures/T_Tileables_lines.png" id="2_4howf"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ptn5g")
+shader_parameter/RandomColor = false
+shader_parameter/ColorParameter = Color(0, 1, 0.06666667, 1)
+shader_parameter/TextureParameterTriplanar = ExtResource("2_4howf")
+shader_parameter/Roughness = 1.0
+shader_parameter/Specular = 0.5
+shader_parameter/Rim = 0.0
+shader_parameter/triplanar_scale = Vector3(0.5, 0.5, 0.5)
+shader_parameter/triplanar_offset = Vector3(0, 0, 0)
+shader_parameter/triplanar_sharpness = 100.0

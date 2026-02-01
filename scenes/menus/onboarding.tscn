@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cxmgkjcyewekh"]
+[gd_scene format=3 uid="uid://q57wkpxvuiwl"]
 
 [ext_resource type="Script" uid="uid://ddpbstf1dc27w" path="res://scripts/menus/main_menu.gd" id="1_vn3mg"]
 [ext_resource type="PackedScene" uid="uid://2rgj5osq15u6" path="res://scenes/Yana.tscn" id="2_4qqfr"]
@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://d38vbodmkq84r" path="res://assets/menus/Buttons/Normal/start_normal.png" id="4_pu21y"]
 [ext_resource type="Texture2D" uid="uid://b3nd0l7gqqc0g" path="res://onboarding.png" id="4_vn3mg"]
 [ext_resource type="Texture2D" uid="uid://by2km8vup6vsk" path="res://assets/menus/Buttons/Selected/start_pressed.png" id="5_3py0o"]
-[ext_resource type="Script" uid="uid://0k8umtiuon7d" path="res://scripts/menus/start.gd" id="6_er0c0"]
+[ext_resource type="Script" path="res://scripts/menus/start.gd" id="6_er0c0"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ovrgc"]
 

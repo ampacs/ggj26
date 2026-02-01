@@ -2,10 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://c3c7kiwduxnok" path="res://scenes/menus/pause_menu.tscn" id="1_3dw1f"]
 [ext_resource type="PackedScene" uid="uid://cadotjj30ar4m" path="res://scenes/Landscape.tscn" id="1_nl21o"]
-[ext_resource type="PackedScene" uid="uid://dnoamyda8dfvv" path="res://scenes/1_cubic.tscn" id="2_7xcvg"]
+[ext_resource type="PackedScene" path="res://scenes/1_cubic.tscn" id="2_7xcvg"]
 [ext_resource type="Material" uid="uid://7esklf7am4tt" path="res://Shaders/M_StandardGround.tres" id="2_pb8jf"]
 [ext_resource type="PackedScene" uid="uid://b88mq3lga11mu" path="res://assets/prefabFix/car_pile_1.tscn" id="3_bu8vt"]
-[ext_resource type="PackedScene" uid="uid://b7fa7pd6gg6wr" path="res://scenes/game_view.tscn" id="3_wppml"]
+[ext_resource type="PackedScene" path="res://scenes/game_view.tscn" id="3_wppml"]
 [ext_resource type="Material" uid="uid://dtqbpdq3svon0" path="res://Shaders/M_Background.tres" id="4_wppml"]
 [ext_resource type="PackedScene" uid="uid://cbtunv1sy4we0" path="res://assets/prefabFix/bin.tscn" id="5_04h7r"]
 [ext_resource type="ArrayMesh" uid="uid://cmsr5totrpfdc" path="res://assets/environment/SM_Background_Cylinder.res" id="5_h1ckg"]
@@ -17,7 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://dfoc160v7ln6h" path="res://assets/prefabFix/garbage_bags.tscn" id="19_mwvch"]
 [ext_resource type="PackedScene" uid="uid://3t5u522355iv" path="res://assets/prefabFix/WoodFence1.tscn" id="21_mwvch"]
 [ext_resource type="PackedScene" uid="uid://dbltvd5wmcqwv" path="res://scenes/winningCondition/winning_area.tscn" id="25_n6jrm"]
-[ext_resource type="PackedScene" uid="uid://d1g158isgdab" path="res://assets/prefab/Props/SM_toilet.tscn" id="25_uugrk"]
+[ext_resource type="PackedScene" path="res://assets/prefab/Props/SM_toilet.tscn" id="25_uugrk"]
 [ext_resource type="ArrayMesh" uid="uid://b55md725su46s" path="res://assets/props/TrashPiles/SM_TrashPile_B.res" id="27_4l7rc"]
 [ext_resource type="ArrayMesh" uid="uid://c8it7ce17t6o" path="res://assets/prefab/Foliage/SM_Plant_G_SM_Plant_G.res" id="27_d4mf0"]
 [ext_resource type="PackedScene" uid="uid://belnn634l5c5c" path="res://assets/prefabFix/wheelie_bin.tscn" id="28_6grhy"]
@@ -44,15 +44,26 @@ sky_material = SubResource("ProceduralSkyMaterial_3dw1f")
 process_mode = 3
 
 [sub_resource type="Environment" id="Environment_8el2m"]
-background_mode = 2
+background_mode = 1
 sky = SubResource("Sky_5hyia")
 tonemap_exposure = 2.3
+ssao_radius = 3.36
+ssao_intensity = 13.35
+ssao_detail = 1.43
+ssao_light_affect = 0.18
+ssao_ao_channel_affect = 0.15
 fog_enabled = true
 fog_mode = 1
-fog_light_color = Color(0.28, 0.21812001, 0.061600007, 1)
-fog_density = 0.9
-fog_sky_affect = 0.844
+fog_light_color = Color(0.30235684, 0.39633444, 0.14815634, 1)
+fog_light_energy = 3.59
+fog_sun_scatter = 0.24
+fog_density = 1.0
+fog_sky_affect = 0.702
+fog_height = 497.37
+fog_height_density = -0.6095
+fog_depth_curve = 1.0717739
 fog_depth_begin = -10.0
+fog_depth_end = 119.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_a141m"]
 size = Vector3(256, 1, 256)
@@ -183,8 +194,16 @@ size = Vector3(9.908353, 48.69279, 58.720226)
 environment = SubResource("Environment_8el2m")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=525878485]
-transform = Transform3D(-0.25252184, -0.6045331, -0.7554949, -0.5521577, -0.5511544, 0.6255806, -0.7945783, 0.575125, -0.19461904, 31.045214, 17.45096, 4.4677563)
+transform = Transform3D(0.17647353, -0.80965453, 0.5597469, -0.24058792, 0.5159424, 0.82214415, -0.9544499, -0.279755, -0.103742935, 31.045214, 17.45096, 4.4677563)
+light_color = Color(0.15781015, 0.22294986, 0.05975566, 1)
+light_energy = 10.407
+light_indirect_energy = 2.407
+light_volumetric_fog_energy = 2.704
 shadow_enabled = true
+shadow_bias = 0.0
+shadow_normal_bias = 0.0
+shadow_transmittance_bias = 0.06
+shadow_blur = 0.0
 
 [node name="Floor" type="StaticBody3D" parent="Environment" unique_id=756057865]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
@@ -234,12 +253,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.38352, 4.1227975, -1.29812
 
 [node name="GameView" parent="." unique_id=1430353953 instance=ExtResource("3_wppml")]
 
-[node name="Player3D2" parent="GameView/HBoxContainer/SubViewportContainer/SubViewport" parent_id_path=PackedInt32Array(1430353953, 1665233511) index="0" unique_id=1246661715]
+[node name="SubViewport" parent="GameView/HBoxContainer/SubViewportContainer" parent_id_path=PackedInt32Array(1430353953, 440943583) index="0" unique_id=1665233511]
+size = Vector2i(238, 270)
+
+[node name="Player3D2" parent="GameView/HBoxContainer/SubViewportContainer/SubViewport" index="0" unique_id=1246661715]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.548668, 0, -7.139205)
 fall_gravity_multiplier = 4.0
 low_jump_gravity_multiplier = 20.0
 
-[node name="Player3D2" parent="GameView/HBoxContainer/SubViewportContainer2/SubViewport" parent_id_path=PackedInt32Array(1430353953, 754812516) index="0" unique_id=1241094078]
+[node name="SubViewport" parent="GameView/HBoxContainer/SubViewportContainer2" parent_id_path=PackedInt32Array(1430353953, 1466761237) index="0" unique_id=754812516]
+size = Vector2i(238, 270)
+
+[node name="Player3D2" parent="GameView/HBoxContainer/SubViewportContainer2/SubViewport" index="0" unique_id=1241094078]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.224304, 0, 4.9258842)
 
 [node name="PauseMenu" parent="." unique_id=201641814 instance=ExtResource("1_3dw1f")]
@@ -554,6 +579,18 @@ mesh = ExtResource("27_d4mf0")
 
 [node name="SmPlantGSmPlantG8" type="MeshInstance3D" parent="Maze" unique_id=281578657]
 transform = Transform3D(0.88872087, -0.39632112, -0.23044467, 0.45072535, 0.6634602, 0.5972168, -0.083798915, -0.63462615, 0.76826274, 0.33399773, 0.32241789, -28.193796)
+mesh = ExtResource("27_d4mf0")
+
+[node name="SmPlantGSmPlantG11" type="MeshInstance3D" parent="Maze" unique_id=1643548278]
+transform = Transform3D(0.88872087, -0.39632112, -0.23044467, 0.45072535, 0.6634602, 0.5972168, -0.083798915, -0.63462615, 0.76826274, -7.687683, 0.32241789, -32.326622)
+mesh = ExtResource("27_d4mf0")
+
+[node name="SmPlantGSmPlantG13" type="MeshInstance3D" parent="Maze" unique_id=640938220]
+transform = Transform3D(0.88872087, -0.39632112, -0.23044467, 0.45072535, 0.6634602, 0.5972168, -0.083798915, -0.63462615, 0.76826274, -7.687683, 0.32241789, -29.617548)
+mesh = ExtResource("27_d4mf0")
+
+[node name="SmPlantGSmPlantG18" type="MeshInstance3D" parent="Maze" unique_id=2047571289]
+transform = Transform3D(0.88872087, -0.39632112, -0.23044467, 0.45072535, 0.6634602, 0.5972168, -0.083798915, -0.63462615, 0.76826274, -7.687683, 0.32241789, -22.992)
 mesh = ExtResource("27_d4mf0")
 
 [node name="SM_Grass_A2" parent="Maze" unique_id=333443050 instance=ExtResource("37_x1w5j")]

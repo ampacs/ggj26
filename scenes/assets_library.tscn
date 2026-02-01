@@ -45,6 +45,9 @@
 [ext_resource type="PackedScene" uid="uid://ddke88333ufui" path="res://assets/prefab/Foliage/Grass/SM_Grass_A.glb" id="43_7qmso"]
 [ext_resource type="PackedScene" uid="uid://dhx0rekr07whc" path="res://assets/prefab/Foliage/Grass/SM_Grass_B.glb" id="44_fgitj"]
 [ext_resource type="PackedScene" uid="uid://dil1hc4c7li3o" path="res://assets/prefab/Foliage/Grass/SM_Grass_C.glb" id="45_70nik"]
+[ext_resource type="ArrayMesh" uid="uid://blthljvlr6am0" path="res://assets/environment/Backgroundbuildings/SM_TrashHouse_A_SM_TrashHouse_A.res" id="46_ys8s4"]
+[ext_resource type="ArrayMesh" uid="uid://joj8evatqwfw" path="res://assets/environment/Backgroundbuildings/SM_TrashHouse_B_Plane_016.res" id="47_sjevj"]
+[ext_resource type="ArrayMesh" uid="uid://sakwrwbwvy3o" path="res://assets/environment/Backgroundbuildings/SM_TrashHouse_C_SM_TrashHouse_C.res" id="48_3jh73"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_aej6r"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -87,7 +90,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 shape = SubResource("BoxShape3D_jl2mt")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=929779419]
-transform = Transform3D(22.491467, 0, 0, 0, 0.99094385, 0, 0, 0, 19.818878, 0.27629566, 0.0071089864, -0.03187561)
+transform = Transform3D(22.491467, 0, 0, 0, 0.99094385, 0, 0, 0, 51.529083, 0.27629566, 0.0071089864, -0.03187561)
 mesh = SubResource("BoxMesh_al161")
 
 [node name="Player3D" parent="." unique_id=328629696 instance=ExtResource("32_aej6r")]
@@ -241,3 +244,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -2.7)
 
 [node name="SM_Grass_C2" parent="." unique_id=1523446092 instance=ExtResource("45_70nik")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -2.4)
+
+[node name="SmTrashHouseASmTrashHouseA" type="MeshInstance3D" parent="." unique_id=1690015061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 5)
+mesh = ExtResource("46_ys8s4")
+
+[node name="SmTrashHouseBPlane016" type="MeshInstance3D" parent="." unique_id=2094263563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 11)
+mesh = ExtResource("47_sjevj")
+
+[node name="SmTrashHouseCSmTrashHouseC" type="MeshInstance3D" parent="." unique_id=1498254868]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20)
+mesh = ExtResource("48_3jh73")

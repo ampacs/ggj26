@@ -39,7 +39,7 @@ focus_mode = 2
 alignment = 1
 
 [node name="Resume" type="TextureButton" parent="VBoxContainer" unique_id=310048487]
-custom_minimum_size = Vector2(600, 256)
+custom_minimum_size = Vector2(128, 64)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -50,7 +50,7 @@ ignore_texture_size = true
 stretch_mode = 5
 
 [node name="Restart" parent="VBoxContainer" unique_id=1923891886 instance=ExtResource("5_eyfc8")]
-custom_minimum_size = Vector2(600, 256)
+custom_minimum_size = Vector2(128, 64)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -58,7 +58,7 @@ ignore_texture_size = true
 stretch_mode = 5
 
 [node name="Quit" parent="VBoxContainer" unique_id=314820531 instance=ExtResource("2_7unhi")]
-custom_minimum_size = Vector2(600, 256)
+custom_minimum_size = Vector2(128, 64)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4

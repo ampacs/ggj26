@@ -170,6 +170,7 @@ func interact(item: Item) -> void:
 
 	heldItem = item
 	isThrowingAllowed = false
+	playerAnimationController.setGrabbingState(true)
 
 func startThrow() -> void:
 	if heldItem == null || !isThrowingAllowed:
@@ -247,6 +248,8 @@ func dropItem(inherit_player_velocity: bool = true) -> void:
 	heldItem.resetParentToOriginal()
 	heldItem = null
 	isThrowingAllowed = false
+
+	playerAnimationController.setGrabbingState(false)
 
 func _player_collision_objects() -> Array[PhysicsBody3D]:
 	var objects: Array[PhysicsBody3D] = []

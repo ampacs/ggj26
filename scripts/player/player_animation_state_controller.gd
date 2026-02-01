@@ -28,6 +28,8 @@ var currentTargetMeshRotation: Quaternion
 var targetViewPosition: Vector3
 var targetViewLookPosition: Vector3
 
+var isGrabbing: bool
+
 var throwStartLookRotation: Quaternion
 var throwStartTime: float
 var throwEndTime: float
@@ -39,6 +41,7 @@ var scale: Vector3
 enum AnimationState {
 	MOVING,
 	JUMPING,
+	GRABBING,
 	THROWING
 }
 
@@ -110,8 +113,12 @@ func _handleAnimationState(currentPosition: Vector3, delta: float) -> void:
 		currentAnimationState = AnimationState.THROWING
 		currentRotationSpeed = jumpingRotationSpeed
 	elif playerController.is_grounded:
-		currentAnimationState = AnimationState.MOVING
-		currentRotationSpeed = movingRotationSpeed
+		if isGrabbing:
+			currentAnimationState = AnimationState.GRABBING
+			currentRotationSpeed = movingRotationSpeed
+		else:
+			currentAnimationState = AnimationState.MOVING
+			currentRotationSpeed = movingRotationSpeed
 	else:
 		currentAnimationState = AnimationState.JUMPING
 		currentRotationSpeed = jumpingRotationSpeed
@@ -131,6 +138,17 @@ func _handleAnimationState(currentPosition: Vector3, delta: float) -> void:
 
 			var lookDirection := self._get_look_direction()
 			targetViewLookPosition = view.global_position + project_on_plane(lookDirection, Vector3.UP) * 10.
+		AnimationState.GRABBING:
+			currentRotationState = RotationState.UP
+			currentTargetMeshRotation = originalMeshRotation
+			mesh.position.y = .0
+
+			targetViewPosition = currentPosition
+
+			var displacement := currentPosition - view.global_position
+			if displacement.length_squared() > 0.001:
+				var displacementDirection := displacement.normalized()
+				targetViewLookPosition = view.global_position + project_on_plane(displacementDirection, Vector3.UP) * 10.
 		AnimationState.THROWING:
 			currentRotationState = RotationState.UP
 			mesh.position.y = .0
@@ -182,6 +200,9 @@ func _handleMovingAnimationState(currentPosition: Vector3) -> void:
 			currentRotationState = RotationState.UP
 	currentTargetMeshRotation = currentTargetMeshRotation.normalized()
 	targetViewPosition = view.global_position
+
+func setGrabbingState(isGrabbing: bool) -> void:
+	self.isGrabbing = isGrabbing
 
 func triggerThrowingState() -> void:
 	var throwStartLookDirection := project_on_plane(self._get_look_direction(), Vector3.UP) * 10.

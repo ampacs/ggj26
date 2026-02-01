@@ -38,10 +38,10 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -300.0
-offset_top = -330.0
-offset_right = 300.0
-offset_bottom = -64.0
+offset_left = -240.0
+offset_top = -302.0
+offset_right = 240.0
+offset_bottom = -32.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/separation = 10
@@ -49,7 +49,7 @@ alignment = 2
 
 [node name="Start" type="TextureButton" parent="VBoxContainer" unique_id=533384556]
 material = SubResource("CanvasItemMaterial_ovrgc")
-custom_minimum_size = Vector2(600, 256)
+custom_minimum_size = Vector2(96, 48)
 layout_mode = 2
 texture_normal = ExtResource("3_imvie")
 texture_pressed = ExtResource("4_ng0o5")
@@ -59,7 +59,7 @@ stretch_mode = 5
 script = ExtResource("2_2o76q")
 
 [node name="Quit" parent="VBoxContainer" unique_id=314820531 instance=ExtResource("2_ovrgc")]
-custom_minimum_size = Vector2(600, 256)
+custom_minimum_size = Vector2(96, 48)
 layout_mode = 2
 ignore_texture_size = true
 stretch_mode = 5

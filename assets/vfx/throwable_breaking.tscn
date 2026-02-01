@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://vw5fnmgen4qt"]
 
 [ext_resource type="Texture2D" uid="uid://bguxwp5b2td3a" path="res://assets/particles/dirt_01.png" id="1_au27n"]
+[ext_resource type="Script" uid="uid://hp5ln5b1wpgj" path="res://scripts/particles/gpu_particles_3d_controller.gd" id="2_r2k15"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r2k15"]
 transparency = 1
@@ -38,3 +39,4 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_u6y66")
 draw_pass_1 = SubResource("QuadMesh_qnlhp")
+script = ExtResource("2_r2k15")

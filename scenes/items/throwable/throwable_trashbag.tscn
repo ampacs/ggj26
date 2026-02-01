@@ -6,9 +6,9 @@
 [ext_resource type="ArrayMesh" uid="uid://duun11gfyxbhv" path="res://assets/props/SM_TrashBag_A_SM_TrashBag_A.res" id="4_6wq72"]
 [ext_resource type="Script" uid="uid://dgou7y5hgtgmo" path="res://scripts/items/item_damager_component.gd" id="4_ioyjj"]
 [ext_resource type="Material" uid="uid://cnf6sej502kjs" path="res://Shaders/M_StandardThrowables.tres" id="5_65mxr"]
-[ext_resource type="PackedScene" uid="uid://denpao5s0iv7v" path="res://assets/vfx/smoke_puffs.tscn" id="6_6w6cl"]
 [ext_resource type="PackedScene" uid="uid://l8ea88dtq3mw" path="res://assets/vfx/item_trail.tscn" id="7_65f48"]
 [ext_resource type="AudioStream" uid="uid://bo8rqsmg8iimn" path="res://assets/sound/Object Hits floor/Smack.mp3" id="7_jpdi7"]
+[ext_resource type="PackedScene" uid="uid://vw5fnmgen4qt" path="res://assets/vfx/throwable_breaking.tscn" id="8_76grh"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_gtxo8"]
 height = 0.45880127
@@ -50,11 +50,11 @@ transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -
 material_override = ExtResource("5_65mxr")
 mesh = ExtResource("4_6wq72")
 
-[node name="SmokePuffs" parent="." unique_id=961067408 instance=ExtResource("6_6w6cl")]
+[node name="ThrowableBreaking" parent="." unique_id=1608804793 instance=ExtResource("8_76grh")]
 
 [node name="TrailRenderer" parent="." unique_id=1938475591 instance=ExtResource("7_65f48")]
 
 [node name="smackSfx" type="AudioStreamPlayer" parent="." unique_id=413720006]
 stream = ExtResource("7_jpdi7")
 
-[connection signal="onDestroyed" from="ItemComponents/ItemDamagerComponent" to="SmokePuffs" method="trigger"]
+[connection signal="onDestroyed" from="ItemComponents/ItemDamagerComponent" to="ThrowableBreaking" method="trigger"]

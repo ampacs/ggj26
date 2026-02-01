@@ -6,9 +6,9 @@
 [ext_resource type="Script" uid="uid://dgou7y5hgtgmo" path="res://scripts/items/item_damager_component.gd" id="4_qdjk5"]
 [ext_resource type="ArrayMesh" uid="uid://duoayeltfeepf" path="res://assets/props/SM_EmptyCan_B_SM_EmptyCan_B.res" id="4_yuaba"]
 [ext_resource type="Material" uid="uid://cnf6sej502kjs" path="res://Shaders/M_StandardThrowables.tres" id="5_hdnut"]
-[ext_resource type="PackedScene" uid="uid://denpao5s0iv7v" path="res://assets/vfx/smoke_puffs.tscn" id="6_ww320"]
 [ext_resource type="AudioStream" uid="uid://bo8rqsmg8iimn" path="res://assets/sound/Object Hits floor/Smack.mp3" id="7_mjsm1"]
 [ext_resource type="PackedScene" uid="uid://l8ea88dtq3mw" path="res://assets/vfx/item_trail.tscn" id="7_msupl"]
+[ext_resource type="PackedScene" uid="uid://vw5fnmgen4qt" path="res://assets/vfx/throwable_breaking.tscn" id="8_4dxoh"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qdjk5"]
 size = Vector3(0.07519531, 0.36071777, 0.19140625)
@@ -49,11 +49,11 @@ transform = Transform3D(-8.742278e-08, 2, -8.742278e-08, 0, -8.742278e-08, -2, -
 material_override = ExtResource("5_hdnut")
 mesh = ExtResource("4_yuaba")
 
-[node name="SmokePuffs" parent="." unique_id=961067408 instance=ExtResource("6_ww320")]
+[node name="ThrowableBreaking" parent="." unique_id=1608804793 instance=ExtResource("8_4dxoh")]
 
 [node name="TrailRenderer" parent="." unique_id=1938475591 instance=ExtResource("7_msupl")]
 
 [node name="smackSfx" type="AudioStreamPlayer" parent="." unique_id=753809714]
 stream = ExtResource("7_mjsm1")
 
-[connection signal="onDestroyed" from="ItemComponents/ItemDamagerComponent" to="SmokePuffs" method="trigger"]
+[connection signal="onDestroyed" from="ItemComponents/ItemDamagerComponent" to="ThrowableBreaking" method="trigger"]

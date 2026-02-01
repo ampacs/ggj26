@@ -104,6 +104,9 @@ func _is_stunned() -> bool:
 
 	return now < destunnedMoment
 
+func is_stunned() -> bool:
+	return _is_stunned()
+
 func _isGrounded() -> bool:
 	var space_state := self.get_world_3d().direct_space_state
 	var query := PhysicsRayQueryParameters3D.create(self.global_position + Vector3.UP * .5, self.global_position + Vector3(0, -.75, 0), 1 << 7)
